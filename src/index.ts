@@ -7,3 +7,4 @@ export * from './components/Input/Input';
 export * from './components/ThemeToggle/ThemeToggle';
 export * from './components/Mascot/YoonikonMascot';
 export * from './components/Terminal/TerminalViewer';
+export * from './components/MetricGauge/MetricGauge';

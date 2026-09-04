@@ -18,7 +18,11 @@ import {
   Terminal,
   Type,
   Sun,
-  Moon
+  Moon,
+  Activity,
+  Cpu,
+  Gauge,
+  Sliders
 } from 'lucide-react';
 import { Button } from './components/Button/Button';
 import { Badge } from './components/Badge/Badge';
@@ -27,6 +31,7 @@ import { Input } from './components/Input/Input';
 import { ThemeToggle } from './components/ThemeToggle/ThemeToggle';
 import { YoonikonMascot } from './components/Mascot/YoonikonMascot';
 import { TerminalViewer } from './components/Terminal/TerminalViewer';
+import { MetricGauge } from './components/MetricGauge/MetricGauge';
 import { useTheme } from './hooks/useTheme';
 import { colors } from './tokens/colors';
 
@@ -35,13 +40,14 @@ export function App() {
   const [activeTab, setActiveTab] = useState<'components' | 'tokens' | 'brand' | 'guide'>('components');
   const [btnLoading, setBtnLoading] = useState(false);
   const [inputValue, setInputValue] = useState('Yoonikon Suite Ops');
+  const [gaugeValue, setGaugeValue] = useState(68);
 
   const demoLogs = [
-    '[09:00:01] [YDS Core] Initialized Yoonikon Design System v1.2.1 (Matte Titanium & Tactical Olive)',
+    '[09:00:01] [YDS Core] Initialized Yoonikon Design System v1.2.2 (Signature Tactical Suite)',
     `[09:00:02] [Theme Engine] Active Mode: ${theme.toUpperCase()} (Text Color Synchronization Active)`,
     '[09:00:03] [Typography] Light mode text: Deep Obsidian (#0F1113) / Dark mode text: High-Contrast White (#F4F4F5).',
-    '[09:00:04] [Logo Engine] Adaptive Y-torso emblem automatically switched to ' + theme.toUpperCase() + ' text typography.',
-    '[09:00:05] [Suite Sync] Hub(:5500), Sentinel(:5050), RAG(:5000) token bindings verified.',
+    '[09:00:04] [HUD Engine] Corner reticles, segmented telemetry gauges, and tactical diodes enabled.',
+    '[09:00:05] [Suite Sync] Hub(:5500), Sentinel(:5050), RAG(:5000), SyncLink tokens locked.',
     '[09:00:06] [Status] All components ready for mission-critical operations.'
   ];
 
@@ -52,19 +58,19 @@ export function App() {
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             {/* Theme-Adaptive Tactical Mascot */}
-            <YoonikonMascot size={42} variant="tactical" className="shadow-md select-none border border-yoonikon-olive-500/30" />
+            <YoonikonMascot size={42} variant="tactical" className="shadow-md select-none border border-yoonikon-olive-500/40" />
             <div>
               <div className="flex items-center gap-2">
                 <h1 className="font-black text-lg tracking-tight text-slate-900 dark:text-white">
                   Yoonikon Design System
                 </h1>
-                <Badge variant="olive">v1.2.1</Badge>
+                <Badge variant="olive">v1.2.2</Badge>
                 <Badge variant="titanium" pulse>
                   {theme === 'dark' ? '다크 글자색 (White)' : '라이트 글자색 (Charcoal)'}
                 </Badge>
               </div>
               <p className="text-xs text-slate-600 dark:text-yoonikon-titanium-400">
-                무광 매트 티타늄 & 택티컬 국방색 기반 엔지니어링 디자인 시스템
+                무광 매트 티타늄 & 택티컬 국방색 기반 독창적 엔지니어링 디자인 시스템
               </p>
             </div>
           </div>
@@ -79,7 +85,7 @@ export function App() {
                     : 'text-slate-600 dark:text-yoonikon-titanium-400 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
-                컴포넌트
+                독창적 컴포넌트
               </button>
               <button
                 onClick={() => setActiveTab('tokens')}
@@ -133,122 +139,164 @@ export function App() {
         {/* 1. COMPONENTS TAB */}
         {activeTab === 'components' && (
           <div className="space-y-8">
-            {/* Intro Hero Card */}
-            <Card variant="glass" accentColor="from-yoonikon-olive-600 via-yoonikon-olive-500 to-amber-600">
+            {/* Intro Hero Card with Corner Reticles */}
+            <Card
+              variant="tactical-hud"
+              showReticles
+              telemetryTag="SYS // SPEC-Y01"
+              accentColor="from-yoonikon-olive-600 via-yoonikon-olive-500 to-amber-600"
+            >
               <div className="flex flex-col md:flex-row items-center justify-between gap-6">
                 <div className="space-y-2">
-                  <Badge variant="olive" pulse>Matte Tactical & Adaptive Typography</Badge>
+                  <Badge variant="olive" pulse>Signature Tactical Architecture</Badge>
                   <h2 className="text-2xl font-black tracking-tight text-slate-900 dark:text-white">
-                    무광 매트 텍스처와 다크/라이트 맞춤 글자색 시스템
+                    독창적인 텔레메트리 HUD & 매트 티타늄 컴포넌트
                   </h2>
                   <p className="text-xs text-slate-700 dark:text-yoonikon-titanium-300 max-w-2xl leading-relaxed">
-                    과도한 메탈릭 광택을 걷어내고, <strong>차분한 벨벳 무광(Matte Finish)의 'Y'자 말 몸체 형상 엠블럼</strong>과 
-                    <strong>라이트 모드(딥 차콜 #0F1113) / 다크 모드(클린 화이트 #F4F4F5)</strong>에 최적화된 글자색 계층을 확립했습니다.
+                    단순한 사각 박스와 둥근 버튼을 탈피하여, 
+                    <strong>코너 레티클(Corner Reticles), 텔레메트리 상태 헤더, 이산형 LED 미터 게이지, 
+                    그리고 다이오드 인디케이터</strong>를 결합하여 Yoonikon만의 독보적인 하이테크 아이덴티티를 완성했습니다.
                   </p>
                 </div>
                 <div className="flex items-center gap-3">
                   <Button
-                    variant="glow"
-                    leftIcon={<Shield className="w-4 h-4" />}
+                    variant="tactical"
+                    showDiode
+                    telemetryTag="SEC:RDY"
+                    leftIcon={<Shield className="w-4 h-4 text-[#8a9a5b]" />}
                     onClick={() => {
                       setBtnLoading(true);
                       setTimeout(() => setBtnLoading(false), 1200);
                     }}
                     isLoading={btnLoading}
                   >
-                    진단 액션 테스트
+                    택티컬 트리거 가동
                   </Button>
                 </div>
               </div>
             </Card>
 
-            {/* Buttons Section */}
+            {/* Unique Component 1: Metric Gauges */}
+            <div className="space-y-3">
+              <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <Gauge className="w-4 h-4 text-yoonikon-olive-600 dark:text-yoonikon-olive-400" />
+                  <span>1. 독창적 텔레메트리 게이지 (Metric Gauge Component)</span>
+                </div>
+                <button
+                  onClick={() => setGaugeValue(Math.floor(Math.random() * 85) + 15)}
+                  className="text-[11px] text-yoonikon-olive-700 dark:text-yoonikon-olive-300 hover:underline flex items-center gap-1 font-mono"
+                >
+                  <Sliders className="w-3 h-3" />
+                  <span>수치 무작위 시뮬레이션</span>
+                </button>
+              </h3>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <MetricGauge
+                  label="AIOps 추론 엔진 가용률"
+                  value={gaugeValue}
+                  unit="%"
+                  status={gaugeValue > 80 ? 'alert' : (gaugeValue > 60 ? 'warning' : 'nominal')}
+                />
+                <MetricGauge
+                  label="백그라운드 데몬 쿼터"
+                  value={42}
+                  unit="req/m"
+                  status="nominal"
+                />
+                <MetricGauge
+                  label="미션 파이프라인 레이턴시"
+                  value={18}
+                  unit="ms"
+                  status="nominal"
+                />
+              </div>
+            </div>
+
+            {/* Unique Component 2: Tactical Action Buttons */}
             <div className="space-y-3">
               <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
                 <Code2 className="w-4 h-4 text-yoonikon-olive-600 dark:text-yoonikon-olive-400" />
-                <span>1. 버튼 시스템 (Button Variants)</span>
+                <span>2. 택티컬 버튼 시스템 (Button Variants & HUD Tags)</span>
               </h3>
               <Card variant="solid" className="p-6">
                 <div className="flex flex-wrap items-center gap-3">
-                  <Button variant="primary" leftIcon={<GitCommit className="w-3.5 h-3.5" />}>
-                    Primary (Tactical Olive)
+                  <Button variant="tactical" showDiode telemetryTag="ACT // 01" leftIcon={<GitCommit className="w-3.5 h-3.5 text-[#8a9a5b]" />}>
+                    Tactical Monolith
                   </Button>
-                  <Button variant="glow" leftIcon={<Crosshair className="w-3.5 h-3.5" />}>
-                    Glow (Tactical Amber)
+                  <Button variant="primary" showDiode leftIcon={<Shield className="w-3.5 h-3.5" />}>
+                    Primary Trigger
                   </Button>
-                  <Button variant="secondary" leftIcon={<GitPullRequest className="w-3.5 h-3.5" />}>
-                    Secondary (Titanium)
+                  <Button variant="glow" showDiode leftIcon={<Crosshair className="w-3.5 h-3.5" />}>
+                    Overdrive Amber
+                  </Button>
+                  <Button variant="secondary" telemetryTag="SYS" leftIcon={<GitPullRequest className="w-3.5 h-3.5" />}>
+                    Secondary Titanium
                   </Button>
                   <Button variant="outline">
                     Outline
                   </Button>
                   <Button variant="ghost">
-                    Ghost
+                    Ghost Bracket
                   </Button>
-                  <Button variant="danger">
-                    Danger
-                  </Button>
-                  <Button variant="primary" size="sm">
-                    Small
-                  </Button>
-                  <Button variant="primary" size="lg">
-                    Large Button
+                  <Button variant="danger" telemetryTag="ABORT">
+                    Emergency Abort
                   </Button>
                 </div>
               </Card>
             </div>
 
-            {/* Badges Section */}
+            {/* Unique Component 3: Status Badges */}
             <div className="space-y-3">
               <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
                 <Layout className="w-4 h-4 text-yoonikon-olive-600 dark:text-yoonikon-olive-400" />
-                <span>2. 상태 뱃지 및 고대비 텍스트 (Status Badges)</span>
+                <span>3. 독창적 도그택 상태 뱃지 (Dog-tag Status Badges)</span>
               </h3>
               <Card variant="solid" className="p-6">
                 <div className="flex flex-wrap items-center gap-3">
                   <Badge variant="clean" pulse>
                     <CheckCircle2 className="w-3 h-3 inline mr-1" />
-                    CLEAN (정상)
+                    CLEAN [NOMINAL]
                   </Badge>
                   <Badge variant="dirty" pulse>
                     <AlertCircle className="w-3 h-3 inline mr-1" />
-                    DIRTY (3 변경사항)
+                    DIRTY (3 REVISIONS)
                   </Badge>
                   <Badge variant="olive">
                     <Clock className="w-3 h-3 inline mr-1" />
-                    60초 완충 큐
+                    DAEMON 60s
                   </Badge>
                   <Badge variant="titanium">
                     <Shield className="w-3 h-3 inline mr-1" />
-                    MATTE TITANIUM
+                    SPEC-SEC9
                   </Badge>
                   <Badge variant="gold">
                     PORT : 5500
                   </Badge>
                   <Badge variant="neutral">
-                    v1.2.1 TACTICAL
+                    v1.2.2 SUITE
                   </Badge>
                 </div>
               </Card>
             </div>
 
-            {/* Inputs & Forms Section */}
+            {/* Inputs & Terminal Viewer Section */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-3">
                 <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
                   <Search className="w-4 h-4 text-yoonikon-olive-600 dark:text-yoonikon-olive-400" />
-                  <span>3. 입력 폼 컴포넌트 (Form Inputs)</span>
+                  <span>4. 텔레메트리 입력 폼 (HUD Inputs)</span>
                 </h3>
                 <Card variant="solid" className="p-6 space-y-4">
                   <Input
-                    label="프로젝트 명칭"
+                    label="프로젝트 매니페스트 명칭"
                     value={inputValue}
                     onChange={e => setInputValue(e.target.value)}
                     placeholder="프로젝트 이름을 입력하세요"
                   />
                   <Input
-                    label="저장소 검색"
-                    placeholder="Git 저장소 필터링..."
+                    label="Git 커밋 필터링"
+                    placeholder="SHA 또는 브랜치명 검색..."
                     leftIcon={<Search className="w-4 h-4" />}
                   />
                 </Card>
@@ -258,7 +306,7 @@ export function App() {
               <div className="space-y-3">
                 <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
                   <Terminal className="w-4 h-4 text-yoonikon-olive-600 dark:text-yoonikon-olive-400" />
-                  <span>4. 라이브 터미널 뷰어 (Terminal Viewer)</span>
+                  <span>5. 라이브 터미널 뷰어 (Terminal Viewer)</span>
                 </h3>
                 <TerminalViewer logs={demoLogs} />
               </div>
@@ -518,18 +566,18 @@ export function App() {
                 2. 리액트 컴포넌트 임포트 및 테마 반응형 마스코트 사용
               </h4>
               <pre className="p-4 rounded-xl bg-slate-950 font-mono text-xs text-yoonikon-titanium-300 overflow-x-auto select-text border border-yoonikon-titanium-800">
-{`import { Button, Badge, Card, ThemeToggle, YoonikonMascot } from '@yoonikon/design-system';
+{`import { Button, Badge, Card, MetricGauge, ThemeToggle, YoonikonMascot } from '@yoonikon/design-system';
 
 export function MyMissionPipeline() {
   return (
-    <Card variant="glass">
+    <Card variant="tactical-hud" showReticles telemetryTag="SYS // PIPELINE">
       <div className="flex items-center justify-between">
-        {/* 테마에 따라 다크(화이트 글자) / 라이트(차콜 글자) 자동 전환 */}
         <YoonikonMascot variant="tactical" size={40} />
         <Badge variant="clean" pulse>TACTICAL READY</Badge>
         <ThemeToggle />
       </div>
-      <Button variant="glow">미션 파이프라인 실행</Button>
+      <MetricGauge label="GPU / NPU INFERENCE" value={78} unit="%" />
+      <Button variant="tactical" showDiode telemetryTag="EXEC">미션 파이프라인 실행</Button>
     </Card>
   );
 }`}
@@ -541,7 +589,7 @@ export function MyMissionPipeline() {
 
       {/* Footer */}
       <footer className="border-t border-slate-300/80 dark:border-yoonikon-titanium-800 px-6 py-4 text-xs text-slate-600 dark:text-yoonikon-titanium-400 text-center">
-        Yoonikon Design System v1.2.1 &bull; Dedicated to the Yoonikon Suite Ecosystem &bull; Port 5100 Active
+        Yoonikon Design System v1.2.2 &bull; Dedicated to the Yoonikon Suite Ecosystem &bull; Port 5100 Active
       </footer>
     </div>
   );
