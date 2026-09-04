@@ -5,7 +5,7 @@ export const colors = {
       100: '#e0f2fe',
       200: '#bae6fd',
       300: '#7dd3fc',
-      400: '#38bdf8', // Friendly Primary Accent
+      400: '#38bdf8', // Friendly Primary Sky Cyan
       500: '#06b6d4', // Core Brand Cyan
       600: '#0891b2',
       700: '#0e7490',
@@ -18,40 +18,30 @@ export const colors = {
       200: '#ddd6fe',
       300: '#c4b5fd',
       400: '#a78bfa',
-      500: '#8b5cf6', // Friendly Lavender / Violet
+      500: '#8b5cf6', // Friendly Lavender / Magic Violet
       600: '#7c3aed',
       700: '#6d28d9',
       800: '#5b21b6',
       900: '#4c1d95',
     }
   },
-  // Everland Theme Park Inspired Palette
-  everland: {
-    magicPass: {
+  // Subtle Warm Accents
+  accents: {
+    gold: {
       light: '#fef3c7',
-      primary: '#f59e0b', // Golden Magic Pass
+      primary: '#f59e0b',
       glow: '#fbbf24',
-      dark: '#b45309'
     },
-    garden: {
+    emerald: {
       light: '#d1fae5',
-      primary: '#10b981', // Four Seasons Garden Emerald
+      primary: '#10b981',
       glow: '#34d399',
-      dark: '#047857'
     },
-    festivalRose: {
+    rose: {
       light: '#ffe4e6',
-      primary: '#f43f5e', // Rose Festival Carnival
+      primary: '#f43f5e',
       glow: '#fb7185',
-      dark: '#be123c'
-    },
-    moonlight: {
-      light: '#ede9fe',
-      primary: '#8b5cf6', // Moonlight Parade Violet
-      glow: '#a78bfa',
-      dark: '#6d28d9'
-    },
-    starlightNavy: '#0b1120' // Night Parade Fireworks Sky
+    }
   },
   dark: {
     surface: '#090d16',
