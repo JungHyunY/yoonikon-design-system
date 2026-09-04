@@ -3,13 +3,13 @@ import { clsx } from 'clsx';
 import { twMerge } from 'tailwind-merge';
 
 export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
-  variant?: 'clean' | 'dirty' | 'cyan' | 'violet' | 'gold' | 'neutral';
+  variant?: 'clean' | 'dirty' | 'olive' | 'titanium' | 'gold' | 'neutral' | 'cyan' | 'violet';
   pulse?: boolean;
 }
 
 export const Badge: React.FC<BadgeProps> = ({
   className,
-  variant = 'cyan',
+  variant = 'olive',
   pulse = false,
   children,
   ...props
@@ -17,12 +17,14 @@ export const Badge: React.FC<BadgeProps> = ({
   const base = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-tight border font-mono select-none transition-all';
 
   const variants = {
-    clean: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30',
+    clean: 'bg-yoonikon-olive-500/10 text-yoonikon-olive-600 dark:text-yoonikon-olive-400 border-yoonikon-olive-500/30',
     dirty: 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/30',
-    cyan: 'bg-yoonikon-cyan-500/10 text-yoonikon-cyan-600 dark:text-yoonikon-cyan-400 border-yoonikon-cyan-500/30',
-    violet: 'bg-yoonikon-violet-500/10 text-yoonikon-violet-600 dark:text-yoonikon-violet-400 border-yoonikon-violet-500/30',
+    olive: 'bg-yoonikon-olive-500/15 text-yoonikon-olive-700 dark:text-yoonikon-olive-300 border-yoonikon-olive-500/40',
+    titanium: 'bg-yoonikon-titanium-500/10 text-slate-700 dark:text-yoonikon-titanium-300 border-yoonikon-titanium-400/30',
     gold: 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/30',
-    neutral: 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-300 dark:border-slate-700'
+    neutral: 'bg-slate-100 dark:bg-yoonikon-titanium-800 text-slate-600 dark:text-yoonikon-titanium-300 border-slate-300 dark:border-yoonikon-titanium-700',
+    cyan: 'bg-yoonikon-olive-500/15 text-yoonikon-olive-700 dark:text-yoonikon-olive-300 border-yoonikon-olive-500/40',
+    violet: 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/30'
   };
 
   return (

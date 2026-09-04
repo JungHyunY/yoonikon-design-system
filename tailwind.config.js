@@ -9,53 +9,49 @@ export default {
     extend: {
       colors: {
         yoonikon: {
-          cyan: {
-            50: '#f0f9ff',
-            100: '#e0f2fe',
-            200: '#bae6fd',
-            300: '#7dd3fc',
-            400: '#38bdf8',
-            500: '#06b6d4',
-            600: '#0891b2',
-            700: '#0e7490',
-            800: '#155e75',
-            900: '#164e63',
+          // Tactical Olive Green (국방색)
+          olive: {
+            50: '#f6f7f2',
+            100: '#e9ebe2',
+            200: '#d4d9c7',
+            300: '#b8c2a3',
+            400: '#8a9a5b',
+            500: '#6b7f42', // Core Tactical Olive / 국방색 메인
+            600: '#556832',
+            700: '#425126',
+            800: '#323d1e',
+            900: '#232b16',
+            950: '#141a0d',
           },
-          violet: {
-            50: '#f5f3ff',
-            100: '#ede9fe',
-            200: '#ddd6fe',
-            300: '#c4b5fd',
-            400: '#a78bfa',
-            500: '#8b5cf6',
-            600: '#7c3aed',
-            700: '#6d28d9',
-            800: '#5b21b6',
-            900: '#4c1d95',
+          // Matte Titanium
+          titanium: {
+            50: '#fafafa',
+            100: '#f4f4f5',
+            200: '#e4e4e7',
+            300: '#d4d4d8',
+            400: '#a1a1aa',
+            500: '#71717a',
+            600: '#52525b',
+            700: '#3f3f46',
+            800: '#27272a',
+            900: '#18181b',
+            950: '#0f1113', // Deep Field Obsidian
           },
-          dark: {
-            950: '#050810',
-            900: '#090d16',
-            800: '#0f172a',
-            700: '#1e293b',
-            600: '#334155',
-          },
-          light: {
-            50: '#ffffff',
-            100: '#f8fafc',
-            200: '#f1f5f9',
-            300: '#e2e8f0',
-            400: '#cbd5e1',
+          // Tactical Accents
+          gold: {
+            400: '#fbbf24',
+            500: '#dda15e', // Field Sand Gold
+            600: '#d97706',
           }
         }
       },
       fontFamily: {
-        sans: ['-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif'],
+        sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', 'Roboto', 'sans-serif'],
         mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
       },
       boxShadow: {
-        'glow-cyan': '0 0 20px -3px rgba(6, 182, 212, 0.35)',
-        'glow-violet': '0 0 20px -3px rgba(139, 92, 246, 0.35)',
+        'glow-olive': '0 0 20px -3px rgba(107, 127, 66, 0.4)',
+        'glow-titanium': '0 0 20px -3px rgba(212, 212, 216, 0.2)',
       }
     },
   },

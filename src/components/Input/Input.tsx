@@ -28,11 +28,11 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
             className={twMerge(
               clsx(
                 'w-full px-4 py-2.5 rounded-xl outline-none font-medium transition-all duration-200',
-                'bg-slate-50 dark:bg-yoonikon-dark-900',
-                'border border-slate-300 dark:border-slate-700',
+                'bg-slate-50 dark:bg-yoonikon-titanium-900',
+                'border border-slate-300 dark:border-yoonikon-titanium-700',
                 'text-slate-900 dark:text-white',
                 'placeholder:text-slate-400',
-                'focus:border-yoonikon-cyan-500 focus:ring-2 focus:ring-yoonikon-cyan-500/20',
+                'focus:border-yoonikon-olive-500 focus:ring-2 focus:ring-yoonikon-olive-500/20',
                 leftIcon ? 'pl-10' : 'pl-4',
                 error && 'border-rose-500 focus:border-rose-500 focus:ring-rose-500/20',
                 className

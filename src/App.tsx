@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import {
+  Shield,
+  Crosshair,
   Sparkles,
   Search,
   GitCommit,
@@ -13,7 +15,7 @@ import {
   ExternalLink,
   Bot,
   Layers,
-  Wand2
+  Terminal
 } from 'lucide-react';
 import { Button } from './components/Button/Button';
 import { Badge } from './components/Badge/Badge';
@@ -29,45 +31,46 @@ export function App() {
   const { theme } = useTheme();
   const [activeTab, setActiveTab] = useState<'components' | 'tokens' | 'brand' | 'guide'>('components');
   const [btnLoading, setBtnLoading] = useState(false);
-  const [inputValue, setInputValue] = useState('Yoonikon Suite Dev');
+  const [inputValue, setInputValue] = useState('Yoonikon Suite Ops');
 
   const demoLogs = [
-    '[08:30:12] [YDS Core] Initialized Yoonikon Design System v1.1.0',
-    `[08:30:13] [Theme Engine] Active Mode: ${theme.toUpperCase()} (Light/Dark Dual Support)`,
-    '[08:30:14] [Wonder Touch] Soft pastel gradients & subtle starlight micro-delights active ✨',
-    '[08:30:16] [Suite Sync] Hub(:5500), Sentinel(:5050), RAG(:5000) token bindings verified.',
-    '[08:30:18] [Status] All components ready for production consumption.'
+    '[09:00:01] [YDS Core] Initialized Yoonikon Design System v1.2.0 (Titanium & Tactical Olive)',
+    `[09:00:02] [Theme Engine] Active Mode: ${theme.toUpperCase()} (Dual Titanium Palette)`,
+    '[09:00:03] [Security] Matte Field Obsidian surface & tactical olive accent verified.',
+    '[09:00:04] [Suite Sync] Hub(:5500), Sentinel(:5050), RAG(:5000), SyncLink tokens locked.',
+    '[09:00:05] [Daemon Queue] Throttled background daemon (INTERVAL_SEC = 60) standby.',
+    '[09:00:06] [Status] All components ready for mission-critical operations.'
   ];
 
   return (
-    <div className="min-h-screen flex flex-col transition-colors duration-200">
+    <div className="min-h-screen flex flex-col bg-[#f6f7f2] dark:bg-[#0f1113] text-slate-900 dark:text-[#f4f4f5] transition-colors duration-200">
       {/* Top Navbar */}
-      <header className="sticky top-0 z-50 backdrop-blur-xl bg-white/80 dark:bg-yoonikon-dark-900/80 border-b border-slate-200/80 dark:border-slate-800 px-6 py-4">
+      <header className="sticky top-0 z-50 backdrop-blur-xl bg-white/85 dark:bg-[#0f1113]/85 border-b border-slate-200 dark:border-yoonikon-titanium-800 px-6 py-4">
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <YoonikonMascot size={40} variant="friendly" className="shadow-md select-none" />
+            <YoonikonMascot size={42} variant="tactical" className="shadow-md select-none border border-yoonikon-olive-500/30" />
             <div>
               <div className="flex items-center gap-2">
                 <h1 className="font-extrabold text-lg tracking-tight text-slate-900 dark:text-white">
                   Yoonikon Design System
                 </h1>
-                <Badge variant="cyan">v1.1.0</Badge>
-                <Badge variant="violet" pulse>✨ Wonder Touch</Badge>
+                <Badge variant="olive">v1.2.0</Badge>
+                <Badge variant="titanium" pulse>Tactical Titanium</Badge>
               </div>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
-                Hub, Sentinel, RAG, SyncLink 제품군을 위한 차세대 친화적 테크 디자인 시스템
+              <p className="text-xs text-slate-500 dark:text-yoonikon-titanium-400">
+                Hub, Sentinel, RAG, SyncLink 제품군을 위한 매트 티타늄 & 택티컬 국방색 디자인 시스템
               </p>
             </div>
           </div>
 
           <div className="flex items-center gap-3">
-            <nav className="hidden md:flex items-center gap-1 bg-slate-100 dark:bg-slate-800/80 p-1 rounded-xl text-xs font-bold">
+            <nav className="hidden md:flex items-center gap-1 bg-slate-200/70 dark:bg-yoonikon-titanium-900 p-1 rounded-xl text-xs font-bold border border-slate-300 dark:border-yoonikon-titanium-800">
               <button
                 onClick={() => setActiveTab('components')}
                 className={`px-3 py-1.5 rounded-lg transition ${
                   activeTab === 'components'
-                    ? 'bg-white dark:bg-yoonikon-dark-900 text-yoonikon-cyan-600 dark:text-yoonikon-cyan-400 shadow-sm'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                    ? 'bg-white dark:bg-yoonikon-titanium-800 text-yoonikon-olive-600 dark:text-yoonikon-olive-400 shadow-sm'
+                    : 'text-slate-600 dark:text-yoonikon-titanium-400 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
                 컴포넌트
@@ -76,8 +79,8 @@ export function App() {
                 onClick={() => setActiveTab('tokens')}
                 className={`px-3 py-1.5 rounded-lg transition ${
                   activeTab === 'tokens'
-                    ? 'bg-white dark:bg-yoonikon-dark-900 text-yoonikon-cyan-600 dark:text-yoonikon-cyan-400 shadow-sm'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                    ? 'bg-white dark:bg-yoonikon-titanium-800 text-yoonikon-olive-600 dark:text-yoonikon-olive-400 shadow-sm'
+                    : 'text-slate-600 dark:text-yoonikon-titanium-400 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
                 디자인 토큰
@@ -86,8 +89,8 @@ export function App() {
                 onClick={() => setActiveTab('brand')}
                 className={`px-3 py-1.5 rounded-lg transition ${
                   activeTab === 'brand'
-                    ? 'bg-white dark:bg-yoonikon-dark-900 text-yoonikon-cyan-600 dark:text-yoonikon-cyan-400 shadow-sm'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                    ? 'bg-white dark:bg-yoonikon-titanium-800 text-yoonikon-olive-600 dark:text-yoonikon-olive-400 shadow-sm'
+                    : 'text-slate-600 dark:text-yoonikon-titanium-400 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
                 브랜드 자산
@@ -96,8 +99,8 @@ export function App() {
                 onClick={() => setActiveTab('guide')}
                 className={`px-3 py-1.5 rounded-lg transition ${
                   activeTab === 'guide'
-                    ? 'bg-white dark:bg-yoonikon-dark-900 text-yoonikon-cyan-600 dark:text-yoonikon-cyan-400 shadow-sm'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                    ? 'bg-white dark:bg-yoonikon-titanium-800 text-yoonikon-olive-600 dark:text-yoonikon-olive-400 shadow-sm'
+                    : 'text-slate-600 dark:text-yoonikon-titanium-400 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
                 연동 가이드
@@ -109,7 +112,7 @@ export function App() {
               href="http://localhost:5500"
               target="_blank"
               rel="noreferrer"
-              className="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:opacity-90 flex items-center gap-1.5 transition"
+              className="px-3.5 py-2 rounded-xl text-xs font-bold bg-yoonikon-olive-600 hover:bg-yoonikon-olive-500 text-white shadow-md shadow-yoonikon-olive-950/20 flex items-center gap-1.5 transition"
             >
               <span>Hub 포털 열기</span>
               <ExternalLink className="w-3.5 h-3.5" />
@@ -125,29 +128,30 @@ export function App() {
         {activeTab === 'components' && (
           <div className="space-y-8">
             {/* Intro Hero Card */}
-            <Card variant="glass" accentColor="from-yoonikon-cyan-400 via-indigo-400 to-yoonikon-violet-400">
+            <Card variant="glass" accentColor="from-yoonikon-olive-600 via-yoonikon-olive-500 to-amber-600">
               <div className="flex flex-col md:flex-row items-center justify-between gap-6">
                 <div className="space-y-2">
-                  <Badge variant="cyan" pulse>Delightful & Engineering Synergy</Badge>
+                  <Badge variant="olive" pulse>Mission-Ready Tactical Architecture</Badge>
                   <h2 className="text-2xl font-black tracking-tight text-slate-900 dark:text-white">
-                    정밀한 엔지니어링과 은은한 설렘의 조화
+                    견고한 티타늄 내구성과 택티컬 국방색의 정밀함
                   </h2>
-                  <p className="text-xs text-slate-600 dark:text-slate-400 max-w-2xl leading-relaxed">
-                    Yoonikon Design System은 고성능 AIOps 관제 및 개발 파이프라인의 명확한 데이터 가독성에,
-                    <strong>부드러운 라운딩과 은은한 별빛 글로우(Starlight Glow) 같은 기분 좋은 환상의 감성</strong>을 자연스럽게 녹여낸 UI 시스템입니다.
+                  <p className="text-xs text-slate-600 dark:text-yoonikon-titanium-400 max-w-2xl leading-relaxed">
+                    Yoonikon Design System v1.2.0은 흔한 블루 계열에서 탈피하여, 
+                    <strong>무광 브러시드 티타늄(Matte Titanium)과 택티컬 올리브(국방색 #6B7F42)</strong>를 중심으로 설계되었습니다. 
+                    미션 크리티컬 AIOps 관제 및 개발 파이프라인에서 눈의 피로도를 낮추고 데이터 상태를 극도로 명확하게 구분합니다.
                   </p>
                 </div>
                 <div className="flex items-center gap-3">
                   <Button
                     variant="glow"
-                    leftIcon={<Sparkles className="w-4 h-4" />}
+                    leftIcon={<Shield className="w-4 h-4" />}
                     onClick={() => {
                       setBtnLoading(true);
                       setTimeout(() => setBtnLoading(false), 1200);
                     }}
                     isLoading={btnLoading}
                   >
-                    AI 액션 테스트
+                    택티컬 진단 실행
                   </Button>
                 </div>
               </div>
@@ -156,19 +160,19 @@ export function App() {
             {/* Buttons Section */}
             <div className="space-y-3">
               <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                <Code2 className="w-4 h-4 text-yoonikon-cyan-500" />
+                <Code2 className="w-4 h-4 text-yoonikon-olive-500" />
                 <span>1. 버튼 시스템 (Button Variants)</span>
               </h3>
               <Card variant="solid" className="p-6">
                 <div className="flex flex-wrap items-center gap-3">
                   <Button variant="primary" leftIcon={<GitCommit className="w-3.5 h-3.5" />}>
-                    Primary (Cyan)
+                    Primary (Tactical Olive)
                   </Button>
-                  <Button variant="glow" leftIcon={<Sparkles className="w-3.5 h-3.5" />}>
-                    Glow (Magic Sparkle ✨)
+                  <Button variant="glow" leftIcon={<Crosshair className="w-3.5 h-3.5" />}>
+                    Glow (Tactical Amber)
                   </Button>
                   <Button variant="secondary" leftIcon={<GitPullRequest className="w-3.5 h-3.5" />}>
-                    Secondary
+                    Secondary (Titanium)
                   </Button>
                   <Button variant="outline">
                     Outline
@@ -192,32 +196,32 @@ export function App() {
             {/* Badges Section */}
             <div className="space-y-3">
               <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                <Layout className="w-4 h-4 text-yoonikon-cyan-500" />
+                <Layout className="w-4 h-4 text-yoonikon-olive-500" />
                 <span>2. 상태 뱃지 (Status Badges)</span>
               </h3>
               <Card variant="solid" className="p-6">
                 <div className="flex flex-wrap items-center gap-3">
                   <Badge variant="clean" pulse>
                     <CheckCircle2 className="w-3 h-3 inline mr-1" />
-                    CLEAN
+                    CLEAN (정상)
                   </Badge>
                   <Badge variant="dirty" pulse>
                     <AlertCircle className="w-3 h-3 inline mr-1" />
-                    DIRTY (3)
+                    DIRTY (3 변경사항)
                   </Badge>
-                  <Badge variant="cyan">
+                  <Badge variant="olive">
                     <Clock className="w-3 h-3 inline mr-1" />
-                    1분 완충 큐
+                    60초 완충 큐
                   </Badge>
-                  <Badge variant="violet">
-                    <Sparkles className="w-3 h-3 inline mr-1 text-purple-400" />
-                    WONDER GLOW
+                  <Badge variant="titanium">
+                    <Shield className="w-3 h-3 inline mr-1" />
+                    TITANIUM RUGGED
                   </Badge>
                   <Badge variant="gold">
                     PORT : 5500
                   </Badge>
                   <Badge variant="neutral">
-                    v1.1.0
+                    v1.2.0 TACTICAL
                   </Badge>
                 </div>
               </Card>
@@ -227,7 +231,7 @@ export function App() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-3">
                 <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                  <Search className="w-4 h-4 text-yoonikon-cyan-500" />
+                  <Search className="w-4 h-4 text-yoonikon-olive-500" />
                   <span>3. 입력 폼 컴포넌트 (Form Inputs)</span>
                 </h3>
                 <Card variant="solid" className="p-6 space-y-4">
@@ -248,7 +252,7 @@ export function App() {
               {/* Terminal Viewer Section */}
               <div className="space-y-3">
                 <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                  <Code2 className="w-4 h-4 text-yoonikon-cyan-500" />
+                  <Terminal className="w-4 h-4 text-yoonikon-olive-500" />
                   <span>4. 라이브 터미널 뷰어 (Terminal Viewer)</span>
                 </h3>
                 <TerminalViewer logs={demoLogs} />
@@ -261,21 +265,21 @@ export function App() {
         {activeTab === 'tokens' && (
           <div className="space-y-6">
             <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <Palette className="w-5 h-5 text-yoonikon-cyan-500" />
-              <span>Yoonikon 브랜드 디자인 토큰</span>
+              <Palette className="w-5 h-5 text-yoonikon-olive-500" />
+              <span>Yoonikon 티타늄 & 택티컬 국방색 디자인 토큰</span>
             </h3>
 
-            {/* Brand Cyan Palettes */}
+            {/* Brand Tactical Olive Palettes */}
             <Card variant="solid" className="p-6 space-y-3">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                Primary Brand Cyan (#38BDF8 / #06B6D4)
+              <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-yoonikon-titanium-400">
+                Primary Tactical Olive Green (국방색 #6B7F42 / Sage #8A9A5B)
               </h4>
-              <div className="grid grid-cols-2 sm:grid-cols-5 md:grid-cols-10 gap-2">
-                {Object.entries(colors.brand.cyan).map(([key, val]) => (
+              <div className="grid grid-cols-2 sm:grid-cols-5 md:grid-cols-11 gap-2">
+                {Object.entries(colors.brand.olive).map(([key, val]) => (
                   <div key={key} className="space-y-1">
-                    <div style={{ backgroundColor: val }} className="h-14 rounded-xl shadow-inner border border-black/10" />
-                    <div className="text-[10px] font-mono text-slate-500">
-                      <b className="text-slate-800 dark:text-slate-200">{key}</b>
+                    <div style={{ backgroundColor: val }} className="h-14 rounded-xl shadow-inner border border-black/20" />
+                    <div className="text-[10px] font-mono text-slate-500 dark:text-yoonikon-titanium-400">
+                      <b className="text-slate-800 dark:text-yoonikon-titanium-200">{key}</b>
                       <div>{val}</div>
                     </div>
                   </div>
@@ -283,17 +287,17 @@ export function App() {
               </div>
             </Card>
 
-            {/* Brand Violet Palettes */}
+            {/* Brand Titanium Palettes */}
             <Card variant="solid" className="p-6 space-y-3">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                Secondary Brand Violet & Lavender (#8B5CF6 / #A78BFA)
+              <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-yoonikon-titanium-400">
+                Foundation Matte Titanium & Obsidian (#0F1113 / #18181B / #71717A)
               </h4>
-              <div className="grid grid-cols-2 sm:grid-cols-5 md:grid-cols-10 gap-2">
-                {Object.entries(colors.brand.violet).map(([key, val]) => (
+              <div className="grid grid-cols-2 sm:grid-cols-5 md:grid-cols-11 gap-2">
+                {Object.entries(colors.brand.titanium).map(([key, val]) => (
                   <div key={key} className="space-y-1">
-                    <div style={{ backgroundColor: val }} className="h-14 rounded-xl shadow-inner border border-black/10" />
-                    <div className="text-[10px] font-mono text-slate-500">
-                      <b className="text-slate-800 dark:text-slate-200">{key}</b>
+                    <div style={{ backgroundColor: val }} className="h-14 rounded-xl shadow-inner border border-black/20" />
+                    <div className="text-[10px] font-mono text-slate-500 dark:text-yoonikon-titanium-400">
+                      <b className="text-slate-800 dark:text-yoonikon-titanium-200">{key}</b>
                       <div>{val}</div>
                     </div>
                   </div>
@@ -303,13 +307,13 @@ export function App() {
 
             {/* Semantic Palettes */}
             <Card variant="solid" className="p-6 space-y-3">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                Semantic Status Colors
+              <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-yoonikon-titanium-400">
+                Semantic Status & Accent Colors
               </h4>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
                 {Object.entries(colors.semantic).map(([key, val]) => (
-                  <div key={key} className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center gap-3">
-                    <div style={{ backgroundColor: val }} className="w-8 h-8 rounded-xl shadow-sm" />
+                  <div key={key} className="p-3 rounded-2xl bg-slate-100 dark:bg-yoonikon-titanium-950 border border-slate-300 dark:border-yoonikon-titanium-800 flex items-center gap-3">
+                    <div style={{ backgroundColor: val }} className="w-8 h-8 rounded-xl shadow-sm border border-black/20" />
                     <div className="text-xs">
                       <strong className="capitalize text-slate-900 dark:text-white block">{key}</strong>
                       <span className="font-mono text-slate-400 text-[10px]">{val}</span>
@@ -329,45 +333,81 @@ export function App() {
             </h3>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {/* Friendly Mascot */}
+              {/* Tactical Vector Emblem */}
               <Card variant="glass" className="p-6 flex flex-col items-center text-center space-y-4">
-                <Badge variant="cyan" pulse>Primary Brand Mascot</Badge>
+                <Badge variant="olive" pulse>Official Suite Emblem (SVG)</Badge>
                 <img
-                  src="/assets/yoonikon_friendly_logo.svg"
-                  alt="Friendly Mascot"
-                  className="w-48 h-48 select-none object-contain rounded-3xl shadow-xl shadow-yoonikon-cyan-500/10"
+                  src="/assets/yoonikon_tactical_logo.svg"
+                  alt="Tactical Vector Logo"
+                  className="w-48 h-48 select-none object-contain rounded-3xl shadow-xl shadow-yoonikon-olive-900/30 border border-yoonikon-olive-500/30 bg-black/40 p-2"
                 />
                 <div>
                   <h4 className="font-extrabold text-base text-slate-900 dark:text-white">
-                    친근한 3D 유니콘 마스코트
+                    택티컬 올리브 & 티타늄 벡터 엠블럼
                   </h4>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-sm">
-                    부드러운 라운딩과 솜사탕 갈기, 스마일 액센트가 어우러져 사용자에게 따뜻하고 친근한 감성을 전달합니다.
+                  <p className="text-xs text-slate-500 dark:text-yoonikon-titanium-400 mt-1 max-w-sm">
+                    국방색 올리브 드랩 스템과 날카롭게 단조된 브러시드 티타늄 유니콘 블레이드가 결합된 공식 벡터 엠블럼입니다.
                   </p>
                 </div>
                 <div className="flex gap-2 text-xs font-mono text-slate-400 pt-2">
-                  <span>/assets/yoonikon_friendly_logo.svg</span>
+                  <span>/assets/yoonikon_tactical_logo.svg</span>
+                </div>
+              </Card>
+
+              {/* 3D Brushed Titanium Emblem */}
+              <Card variant="glass" className="p-6 flex flex-col items-center text-center space-y-4">
+                <Badge variant="titanium">3D Matte Titanium Edition</Badge>
+                <img
+                  src="/assets/yoonikon_tactical_logo.jpg"
+                  alt="Tactical 3D Logo"
+                  className="w-48 h-48 select-none object-cover rounded-3xl shadow-xl shadow-black/50 border border-yoonikon-titanium-700"
+                />
+                <div>
+                  <h4 className="font-extrabold text-base text-slate-900 dark:text-white">
+                    3D 무광 티타늄 & 밀리터리 텍스처
+                  </h4>
+                  <p className="text-xs text-slate-500 dark:text-yoonikon-titanium-400 mt-1 max-w-sm">
+                    물리적 중량감과 내구성을 시각화한 3D 하이퍼 리얼리스틱 브러시드 티타늄 모델링 자산입니다.
+                  </p>
+                </div>
+                <div className="flex gap-2 text-xs font-mono text-slate-400 pt-2">
+                  <span>/assets/yoonikon_tactical_logo.jpg</span>
                 </div>
               </Card>
 
               {/* Crystalline Tech Emblem */}
-              <Card variant="glass" className="p-6 flex flex-col items-center text-center space-y-4">
-                <Badge variant="violet">Pro Tech Emblem</Badge>
+              <Card variant="solid" className="p-6 flex flex-col items-center text-center space-y-4">
+                <Badge variant="neutral">Cybernetic Blueprint</Badge>
                 <img
                   src="/assets/yoonikon_logo.svg"
                   alt="Crystalline Logo"
-                  className="w-48 h-48 select-none object-contain rounded-3xl shadow-xl shadow-yoonikon-violet-500/10"
+                  className="w-48 h-48 select-none object-contain rounded-3xl shadow-md border border-slate-200 dark:border-yoonikon-titanium-800"
                 />
                 <div>
                   <h4 className="font-extrabold text-base text-slate-900 dark:text-white">
                     크리스탈 사이버네틱 엠블럼
                   </h4>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-sm">
-                    AIOps 관제, 고성능 파이프라인, 엔터프라이즈 레벨의 정밀함을 상징하는 기하학적 파셋 엠블럼입니다.
+                  <p className="text-xs text-slate-500 dark:text-yoonikon-titanium-400 mt-1 max-w-sm">
+                    AIOps 관제, 고성능 파이프라인의 기하학적 파셋 구조를 상징합니다.
                   </p>
                 </div>
-                <div className="flex gap-2 text-xs font-mono text-slate-400 pt-2">
-                  <span>/assets/yoonikon_logo.svg</span>
+              </Card>
+
+              {/* Friendly Mascot */}
+              <Card variant="solid" className="p-6 flex flex-col items-center text-center space-y-4">
+                <Badge variant="neutral">Friendly Edition</Badge>
+                <img
+                  src="/assets/yoonikon_friendly_logo.svg"
+                  alt="Friendly Mascot"
+                  className="w-48 h-48 select-none object-contain rounded-3xl shadow-md border border-slate-200 dark:border-yoonikon-titanium-800"
+                />
+                <div>
+                  <h4 className="font-extrabold text-base text-slate-900 dark:text-white">
+                    친근한 유니콘 마스코트
+                  </h4>
+                  <p className="text-xs text-slate-500 dark:text-yoonikon-titanium-400 mt-1 max-w-sm">
+                    소프트 터치와 스마일 액센트가 어우러진 친화적 마스코트 자산입니다.
+                  </p>
                 </div>
               </Card>
             </div>
@@ -385,24 +425,24 @@ export function App() {
               <h4 className="text-sm font-bold text-slate-900 dark:text-white">
                 1. 패키지 설치 또는 로컬 워크스페이스 링크
               </h4>
-              <div className="p-3.5 rounded-xl bg-slate-950 font-mono text-xs text-yoonikon-cyan-400 select-text">
+              <div className="p-3.5 rounded-xl bg-slate-950 font-mono text-xs text-yoonikon-olive-400 select-text border border-yoonikon-titanium-800">
                 npm install @yoonikon/design-system
               </div>
 
               <h4 className="text-sm font-bold text-slate-900 dark:text-white pt-2">
                 2. 리액트 컴포넌트 임포트 및 사용
               </h4>
-              <pre className="p-4 rounded-xl bg-slate-950 font-mono text-xs text-slate-200 overflow-x-auto select-text">
+              <pre className="p-4 rounded-xl bg-slate-950 font-mono text-xs text-yoonikon-titanium-300 overflow-x-auto select-text border border-yoonikon-titanium-800">
 {`import { Button, Badge, Card, ThemeToggle } from '@yoonikon/design-system';
 
-export function MyPipelineView() {
+export function MyMissionPipeline() {
   return (
     <Card variant="glass">
       <div className="flex items-center justify-between">
-        <Badge variant="clean" pulse>READY</Badge>
+        <Badge variant="clean" pulse>TACTICAL READY</Badge>
         <ThemeToggle />
       </div>
-      <Button variant="glow">AI 진단 실행 ✨</Button>
+      <Button variant="glow">미션 파이프라인 실행</Button>
     </Card>
   );
 }`}
@@ -413,7 +453,7 @@ export function MyPipelineView() {
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-slate-200/80 dark:border-slate-800 px-6 py-4 text-xs text-slate-500 text-center">
+      <footer className="border-t border-slate-200 dark:border-yoonikon-titanium-800 px-6 py-4 text-xs text-slate-500 dark:text-yoonikon-titanium-400 text-center">
         Yoonikon Design System &bull; Dedicated to the Yoonikon Suite Ecosystem &bull; Port 5100 Active
       </footer>
     </div>

@@ -25,7 +25,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     },
     ref
   ) => {
-    const baseStyles = 'inline-flex items-center justify-center font-bold rounded-xl transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-yoonikon-cyan-400 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed select-none active:scale-[0.98]';
+    const baseStyles = 'inline-flex items-center justify-center font-bold rounded-xl transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-yoonikon-olive-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed select-none active:scale-[0.98]';
 
     const sizeStyles = {
       sm: 'text-xs px-3 py-1.5 gap-1.5',
@@ -34,12 +34,12 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     };
 
     const variantStyles = {
-      primary: 'bg-gradient-to-r from-yoonikon-cyan-500 to-yoonikon-cyan-600 hover:from-yoonikon-cyan-400 hover:to-yoonikon-cyan-500 text-slate-950 shadow-md shadow-yoonikon-cyan-500/20 font-extrabold',
-      secondary: 'bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700',
-      glow: 'bg-gradient-to-r from-yoonikon-cyan-500 via-indigo-500 to-yoonikon-violet-500 text-white shadow-glow-cyan hover:shadow-glow-violet hover:brightness-110',
-      ghost: 'bg-transparent hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300',
-      danger: 'bg-rose-500 hover:bg-rose-600 text-white shadow-md shadow-rose-500/20',
-      outline: 'bg-transparent border border-yoonikon-cyan-500/40 hover:bg-yoonikon-cyan-500/10 text-yoonikon-cyan-600 dark:text-yoonikon-cyan-400'
+      primary: 'bg-gradient-to-r from-yoonikon-olive-600 to-yoonikon-olive-500 hover:from-yoonikon-olive-500 hover:to-yoonikon-olive-400 text-white shadow-md shadow-yoonikon-olive-900/30 font-extrabold border border-yoonikon-olive-400/30',
+      secondary: 'bg-yoonikon-titanium-100 hover:bg-yoonikon-titanium-200 dark:bg-yoonikon-titanium-800 dark:hover:bg-yoonikon-titanium-700 text-slate-800 dark:text-yoonikon-titanium-200 border border-slate-300 dark:border-yoonikon-titanium-700',
+      glow: 'bg-gradient-to-r from-yoonikon-olive-600 via-yoonikon-olive-500 to-amber-600 text-white shadow-glow-olive hover:brightness-110 border border-yoonikon-olive-400/40',
+      ghost: 'bg-transparent hover:bg-slate-100 dark:hover:bg-yoonikon-titanium-800 text-slate-600 dark:text-yoonikon-titanium-300',
+      danger: 'bg-rose-600 hover:bg-rose-700 text-white shadow-md shadow-rose-950/20',
+      outline: 'bg-transparent border border-yoonikon-olive-500/50 hover:bg-yoonikon-olive-500/10 text-yoonikon-olive-600 dark:text-yoonikon-olive-400'
     };
 
     return (

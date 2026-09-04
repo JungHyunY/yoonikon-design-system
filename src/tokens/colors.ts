@@ -1,71 +1,61 @@
 export const colors = {
   brand: {
-    cyan: {
-      50: '#f0f9ff',
-      100: '#e0f2fe',
-      200: '#bae6fd',
-      300: '#7dd3fc',
-      400: '#38bdf8', // Friendly Primary Sky Cyan
-      500: '#06b6d4', // Core Brand Cyan
-      600: '#0891b2',
-      700: '#0e7490',
-      800: '#155e75',
-      900: '#164e63',
+    olive: {
+      50: '#f6f7f2',
+      100: '#e9ebe2',
+      200: '#d4d9c7',
+      300: '#b8c2a3',
+      400: '#8a9a5b',
+      500: '#6b7f42', // Core Tactical Olive / 국방색 메인
+      600: '#556832',
+      700: '#425126',
+      800: '#323d1e',
+      900: '#232b16',
+      950: '#141a0d',
     },
-    violet: {
-      50: '#f5f3ff',
-      100: '#ede9fe',
-      200: '#ddd6fe',
-      300: '#c4b5fd',
-      400: '#a78bfa',
-      500: '#8b5cf6', // Friendly Lavender / Magic Violet
-      600: '#7c3aed',
-      700: '#6d28d9',
-      800: '#5b21b6',
-      900: '#4c1d95',
-    }
-  },
-  // Subtle Warm Accents
-  accents: {
+    titanium: {
+      50: '#fafafa',
+      100: '#f4f4f5',
+      200: '#e4e4e7',
+      300: '#d4d4d8',
+      400: '#a1a1aa',
+      500: '#71717a',
+      600: '#52525b',
+      700: '#3f3f46',
+      800: '#27272a',
+      900: '#18181b',
+      950: '#0f1113', // Matte Field Obsidian
+    },
     gold: {
-      light: '#fef3c7',
-      primary: '#f59e0b',
-      glow: '#fbbf24',
-    },
-    emerald: {
-      light: '#d1fae5',
-      primary: '#10b981',
-      glow: '#34d399',
-    },
-    rose: {
-      light: '#ffe4e6',
-      primary: '#f43f5e',
-      glow: '#fb7185',
+      400: '#fbbf24',
+      500: '#dda15e', // Field Sand Gold
+      600: '#d97706',
     }
   },
+  // Dark & Light Surface Tokens
   dark: {
-    surface: '#090d16',
-    surfaceSubtle: '#0f172a',
-    card: '#1e293b',
-    border: 'rgba(255, 255, 255, 0.08)',
-    textPrimary: '#f8fafc',
-    textSecondary: '#94a3b8',
-    textMuted: '#64748b'
+    surface: '#0f1113',
+    surfaceSubtle: '#18181b',
+    card: '#1e2024',
+    border: '#27272a',
+    textPrimary: '#f4f4f5',
+    textSecondary: '#a1a1aa',
+    textMuted: '#71717a'
   },
   light: {
-    surface: '#f8fafc',
-    surfaceSubtle: '#f1f5f9',
+    surface: '#f6f7f2',
+    surfaceSubtle: '#e9ebe2',
     card: '#ffffff',
-    border: 'rgba(15, 23, 42, 0.08)',
-    textPrimary: '#0f172a',
-    textSecondary: '#475569',
-    textMuted: '#94a3b8'
+    border: '#d4d9c7',
+    textPrimary: '#18181b',
+    textSecondary: '#52525b',
+    textMuted: '#71717a'
   },
   semantic: {
-    success: '#10b981',
-    warning: '#f59e0b',
+    success: '#6b7f42', // Tactical Olive Clean
+    warning: '#dda15e', // Field Sand Gold
     danger: '#ef4444',
-    info: '#06b6d4'
+    info: '#8a9a5b'
   }
 } as const;
 

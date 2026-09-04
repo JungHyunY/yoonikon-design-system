@@ -17,9 +17,9 @@ export const Card: React.FC<CardProps> = ({
   const base = 'rounded-3xl p-6 transition-all duration-200 relative overflow-hidden';
 
   const variants = {
-    glass: 'bg-white/80 dark:bg-yoonikon-dark-800/60 backdrop-blur-xl border border-slate-200/80 dark:border-white/10 shadow-xl shadow-slate-900/5 dark:shadow-none',
-    solid: 'bg-white dark:bg-yoonikon-dark-800 border border-slate-200 dark:border-slate-700/80 shadow-md',
-    'gradient-border': 'bg-white dark:bg-yoonikon-dark-900 border border-yoonikon-cyan-500/30 shadow-glow-cyan'
+    glass: 'bg-white/80 dark:bg-yoonikon-titanium-950/80 backdrop-blur-xl border border-slate-200/80 dark:border-yoonikon-titanium-800/80 shadow-xl shadow-slate-900/5 dark:shadow-none',
+    solid: 'bg-white dark:bg-yoonikon-titanium-900 border border-slate-200 dark:border-yoonikon-titanium-800 shadow-md',
+    'gradient-border': 'bg-white dark:bg-yoonikon-titanium-950 border border-yoonikon-olive-500/40 shadow-glow-olive'
   };
 
   return (
