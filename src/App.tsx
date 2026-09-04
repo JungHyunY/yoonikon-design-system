@@ -634,7 +634,7 @@ export function App() {
             <Card variant="solid" className="p-6 space-y-3">
               <div className="flex items-center justify-between">
                 <h4 className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-yoonikon-titanium-400 font-mono">
-                  Primary Tactical Olive Green (국방색 #6B7F42 / Sage #8A9A5B)
+                  Primary Ranger Green (레인저 그린 #6B7F42 / Light #8A9A5B)
                 </h4>
                 <span className="text-[10px] font-mono text-slate-400">클릭하여 HEX 복사</span>
               </div>

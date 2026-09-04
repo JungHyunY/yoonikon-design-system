@@ -1,12 +1,27 @@
 export const colors = {
   brand: {
+    // Core Ranger Green (레인저 그린) Brand Tokens
+    rangerGreen: {
+      50: '#f6f7f2',
+      100: '#e9ebe2',
+      200: '#d4d9c7',
+      300: '#b8c2a3',
+      400: '#8a9a5b',
+      500: '#6b7f42', // Core Ranger Green / 레인저 그린 메인
+      600: '#556832',
+      700: '#425126',
+      800: '#323d1e',
+      900: '#232b16',
+      950: '#141a0d',
+    },
+    // Backward-compatible alias
     olive: {
       50: '#f6f7f2',
       100: '#e9ebe2',
       200: '#d4d9c7',
       300: '#b8c2a3',
       400: '#8a9a5b',
-      500: '#6b7f42', // Core Tactical Olive / 국방색 메인
+      500: '#6b7f42',
       600: '#556832',
       700: '#425126',
       800: '#323d1e',
