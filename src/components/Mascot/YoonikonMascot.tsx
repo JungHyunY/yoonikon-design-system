@@ -1,9 +1,10 @@
 import React from 'react';
+import { useTheme } from '../../hooks/useTheme';
 
 export interface MascotProps {
   size?: number;
   className?: string;
-  variant?: 'tactical' | 'friendly' | 'geometric' | 'everland';
+  variant?: 'tactical' | 'tactical-dark' | 'tactical-light' | 'friendly' | 'geometric' | 'everland';
 }
 
 export const YoonikonMascot: React.FC<MascotProps> = ({
@@ -11,8 +12,16 @@ export const YoonikonMascot: React.FC<MascotProps> = ({
   className = '',
   variant = 'tactical'
 }) => {
-  let src = '/assets/yoonikon_tactical_logo.svg';
-  if (variant === 'friendly') {
+  const { theme } = useTheme();
+
+  let src = '/assets/yoonikon_tactical_logo_dark.svg';
+  if (variant === 'tactical') {
+    src = theme === 'light' ? '/assets/yoonikon_tactical_logo_light.svg' : '/assets/yoonikon_tactical_logo_dark.svg';
+  } else if (variant === 'tactical-light') {
+    src = '/assets/yoonikon_tactical_logo_light.svg';
+  } else if (variant === 'tactical-dark') {
+    src = '/assets/yoonikon_tactical_logo_dark.svg';
+  } else if (variant === 'friendly') {
     src = '/assets/yoonikon_friendly_logo.svg';
   } else if (variant === 'geometric') {
     src = '/assets/yoonikon_logo.svg';

@@ -32,24 +32,28 @@ export const colors = {
       600: '#d97706',
     }
   },
-  // Dark & Light Surface Tokens
+  // Dark & Light Surface & Typography Tokens
   dark: {
     surface: '#0f1113',
     surfaceSubtle: '#18181b',
     card: '#1e2024',
     border: '#27272a',
-    textPrimary: '#f4f4f5',
-    textSecondary: '#a1a1aa',
-    textMuted: '#71717a'
+    // Dark Mode Text Hierarchy (고대비 화이트/실버)
+    textPrimary: '#f4f4f5',   // High Contrast Crisp White
+    textSecondary: '#a1a1aa', // Medium Titanium Gray
+    textMuted: '#71717a',     // Subtle Slate
+    textAccent: '#9bb068',    // High-visibility light olive on dark
   },
   light: {
     surface: '#f6f7f2',
     surfaceSubtle: '#e9ebe2',
     card: '#ffffff',
     border: '#d4d9c7',
-    textPrimary: '#18181b',
-    textSecondary: '#52525b',
-    textMuted: '#71717a'
+    // Light Mode Text Hierarchy (선명한 딥 옵시디언 차콜)
+    textPrimary: '#0f1113',   // Deep Matte Obsidian Charcoal
+    textSecondary: '#52525b', // Slate Graphite
+    textMuted: '#71717a',     // Subtle Muted Gray
+    textAccent: '#4d5d28',    // Crisp deep olive on light
   },
   semantic: {
     success: '#6b7f42', // Tactical Olive Clean

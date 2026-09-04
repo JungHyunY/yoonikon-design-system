@@ -35,11 +35,11 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
 
     const variantStyles = {
       primary: 'bg-gradient-to-r from-yoonikon-olive-600 to-yoonikon-olive-500 hover:from-yoonikon-olive-500 hover:to-yoonikon-olive-400 text-white shadow-md shadow-yoonikon-olive-900/30 font-extrabold border border-yoonikon-olive-400/30',
-      secondary: 'bg-yoonikon-titanium-100 hover:bg-yoonikon-titanium-200 dark:bg-yoonikon-titanium-800 dark:hover:bg-yoonikon-titanium-700 text-slate-800 dark:text-yoonikon-titanium-200 border border-slate-300 dark:border-yoonikon-titanium-700',
+      secondary: 'bg-yoonikon-titanium-100 hover:bg-yoonikon-titanium-200 dark:bg-yoonikon-titanium-800 dark:hover:bg-yoonikon-titanium-700 text-slate-900 dark:text-yoonikon-titanium-100 border border-slate-300 dark:border-yoonikon-titanium-700',
       glow: 'bg-gradient-to-r from-yoonikon-olive-600 via-yoonikon-olive-500 to-amber-600 text-white shadow-glow-olive hover:brightness-110 border border-yoonikon-olive-400/40',
-      ghost: 'bg-transparent hover:bg-slate-100 dark:hover:bg-yoonikon-titanium-800 text-slate-600 dark:text-yoonikon-titanium-300',
+      ghost: 'bg-transparent hover:bg-slate-200/70 dark:hover:bg-yoonikon-titanium-800 text-slate-700 dark:text-yoonikon-titanium-300',
       danger: 'bg-rose-600 hover:bg-rose-700 text-white shadow-md shadow-rose-950/20',
-      outline: 'bg-transparent border border-yoonikon-olive-500/50 hover:bg-yoonikon-olive-500/10 text-yoonikon-olive-600 dark:text-yoonikon-olive-400'
+      outline: 'bg-transparent border border-yoonikon-olive-600/60 dark:border-yoonikon-olive-500/50 hover:bg-yoonikon-olive-500/10 text-yoonikon-olive-800 dark:text-yoonikon-olive-400'
     };
 
     return (
