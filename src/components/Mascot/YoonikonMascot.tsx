@@ -3,7 +3,7 @@ import React from 'react';
 export interface MascotProps {
   size?: number;
   className?: string;
-  variant?: 'friendly' | 'geometric';
+  variant?: 'friendly' | 'geometric' | 'everland';
 }
 
 export const YoonikonMascot: React.FC<MascotProps> = ({
@@ -11,7 +11,12 @@ export const YoonikonMascot: React.FC<MascotProps> = ({
   className = '',
   variant = 'friendly'
 }) => {
-  const src = variant === 'friendly' ? '/assets/yoonikon_friendly_logo.svg' : '/assets/yoonikon_logo.svg';
+  let src = '/assets/yoonikon_friendly_logo.svg';
+  if (variant === 'geometric') {
+    src = '/assets/yoonikon_logo.svg';
+  } else if (variant === 'everland') {
+    src = '/assets/yoonikon_everland_mascot.jpg';
+  }
 
   return (
     <img
@@ -19,7 +24,7 @@ export const YoonikonMascot: React.FC<MascotProps> = ({
       alt="Yoonikon Mascot"
       width={size}
       height={size}
-      className={`select-none object-contain rounded-2xl ${className}`}
+      className={`select-none object-cover rounded-2xl ${className}`}
     />
   );
 };

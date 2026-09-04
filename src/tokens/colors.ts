@@ -25,6 +25,34 @@ export const colors = {
       900: '#4c1d95',
     }
   },
+  // Everland Theme Park Inspired Palette
+  everland: {
+    magicPass: {
+      light: '#fef3c7',
+      primary: '#f59e0b', // Golden Magic Pass
+      glow: '#fbbf24',
+      dark: '#b45309'
+    },
+    garden: {
+      light: '#d1fae5',
+      primary: '#10b981', // Four Seasons Garden Emerald
+      glow: '#34d399',
+      dark: '#047857'
+    },
+    festivalRose: {
+      light: '#ffe4e6',
+      primary: '#f43f5e', // Rose Festival Carnival
+      glow: '#fb7185',
+      dark: '#be123c'
+    },
+    moonlight: {
+      light: '#ede9fe',
+      primary: '#8b5cf6', // Moonlight Parade Violet
+      glow: '#a78bfa',
+      dark: '#6d28d9'
+    },
+    starlightNavy: '#0b1120' // Night Parade Fireworks Sky
+  },
   dark: {
     surface: '#090d16',
     surfaceSubtle: '#0f172a',

@@ -3,7 +3,7 @@ import { clsx } from 'clsx';
 import { twMerge } from 'tailwind-merge';
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: 'primary' | 'secondary' | 'glow' | 'ghost' | 'danger' | 'outline';
+  variant?: 'primary' | 'secondary' | 'glow' | 'ghost' | 'danger' | 'outline' | 'magic' | 'carnival';
   size?: 'sm' | 'md' | 'lg';
   isLoading?: boolean;
   leftIcon?: React.ReactNode;
@@ -39,7 +39,10 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       glow: 'bg-gradient-to-r from-yoonikon-cyan-500 via-indigo-500 to-yoonikon-violet-500 text-white shadow-glow-cyan hover:shadow-glow-violet hover:brightness-110',
       ghost: 'bg-transparent hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300',
       danger: 'bg-rose-500 hover:bg-rose-600 text-white shadow-md shadow-rose-500/20',
-      outline: 'bg-transparent border border-yoonikon-cyan-500/40 hover:bg-yoonikon-cyan-500/10 text-yoonikon-cyan-600 dark:text-yoonikon-cyan-400'
+      outline: 'bg-transparent border border-yoonikon-cyan-500/40 hover:bg-yoonikon-cyan-500/10 text-yoonikon-cyan-600 dark:text-yoonikon-cyan-400',
+      // Everland Inspired Variants
+      magic: 'bg-gradient-to-r from-amber-400 via-amber-500 to-yellow-500 hover:from-amber-300 hover:to-yellow-400 text-slate-950 shadow-lg shadow-amber-500/25 font-black hover:brightness-105',
+      carnival: 'bg-gradient-to-r from-pink-500 via-rose-500 to-purple-500 hover:from-pink-400 hover:to-purple-400 text-white shadow-lg shadow-pink-500/25 font-extrabold'
     };
 
     return (
