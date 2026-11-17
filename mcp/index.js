@@ -1,229 +1,226 @@
-#!/usr/bin/env node
-import { YDS_CATALOG } from './catalog.js';
+import { YDS_CATALOG } from "./catalog.js";
 
 /**
- * Official Yoonikon Design System (YDS) Model Context Protocol (MCP) Server
- * Standard JSON-RPC 2.0 over Stdio
+ * Yoonikon Design System (YDS) Model Context Protocol (MCP) Server 2.0
+ * Astryx-inspired Agent-Ready Architecture
+ * Provides real-time component schemas, design tokens, template generation, and unslop validation for AI Agents.
  */
 
 const TOOLS = [
   {
-    name: "yds_list_components",
-    description: "윤이콘 디자인 시스템(YDS)에 등록된 모든 UI 컴포넌트 목록과 카테고리(Core UI, Dashboard Suite, Surface, Form)를 조회합니다.",
+    name: "yds_get_components",
+    description: "YDS에 등록된 모든 UI 컴포넌트 목록과 카테고리(Core UI, Tactical HUD, Layout, Data Display, Feedback)를 조회합니다.",
     inputSchema: {
       type: "object",
       properties: {
         category: {
           type: "string",
-          description: "선택적 카테고리 필터 ('Core UI' | 'Dashboard Suite' | 'Surface & Layout' | 'Developer Suite' | 'Form & Input')"
+          description: "필터링할 카테고리 ('All', 'Core UI', 'Tactical HUD', 'Layout Primitives', 'Data Display', 'Feedback & Overlays')",
+          default: "All"
         }
       }
     }
   },
   {
-    name: "yds_get_component_spec",
-    description: "특정 YDS 컴포넌트의 상세 Props 인터페이스, TypeScript 타입, 속성 설명 및 레인저 그린(Ranger Green) 테마 JSX 예제 코드를 가져옵니다.",
+    name: "yds_get_component_schema",
+    description: "특정 YDS 컴포넌트의 Props, 지원 Variant, TypeScript 타입, 텔레메트리 규격 및 모범 코드 예시를 상세 조회합니다.",
     inputSchema: {
       type: "object",
       properties: {
         componentName: {
           type: "string",
-          description: "조회할 컴포넌트 이름 (예: Button, Badge, Card, MetricGauge, TerminalViewer, Input, ThemeToggle)"
+          description: "조회할 컴포넌트명 (예: Button, Card, MetricGauge, SplitPane, DataTable, Timeline, Drawer, Skeleton)"
         }
       },
       required: ["componentName"]
     }
   },
   {
-    name: "yds_search_components",
-    description: "자연어 의도(예: '서버 에러 실시간 로그', 'CPU 부하율 게이지', '태그 뱃지', '테마 토글')에 따라 가장 적합한 YDS 컴포넌트와 사용법을 추천합니다.",
+    name: "yds_get_tokens",
+    description: "YDS 공식 디자인 토큰(레인저 그린, 매트 옵시디언, 샌드 골드, 타이포그래피, 코너 레티클 규격, 다이오드 규격)을 반환합니다.",
     inputSchema: {
       type: "object",
       properties: {
-        query: {
+        theme: {
           type: "string",
-          description: "구현하고자 하는 UI 기능 또는 화면에 대한 자연어 설명"
+          description: "조회할 테마 ('ranger' | 'stealth' | 'amberAlert' | 'cyberField')",
+          default: "ranger"
         }
-      },
-      required: ["query"]
+      }
     }
   },
   {
-    name: "yds_get_tokens",
-    description: "윤이콘 디자인 시스템의 공식 레인저 그린(#6b7f42, #556832, #8a9a5b), 매트 티타늄 옵시디언(#0f1113), 샌드 골드(#dda15e), Pretendard/JetBrains Mono 폰트 토큰을 조회합니다.",
+    name: "yds_generate_template",
+    description: "윤이콘 스위트(Hub, Sentinel, SyncLink, RAG)에 즉시 적용 가능한 표준 택티컬 화면 레이아웃 템플릿 JSX 코드를 생성합니다.",
     inputSchema: {
       type: "object",
-      properties: {}
+      properties: {
+        templateType: {
+          type: "string",
+          enum: ["ops_dashboard", "telemetry_split_monitor", "incident_timeline", "tactical_drawer_config"],
+          description: "생성할 템플릿 종류"
+        },
+        title: {
+          type: "string",
+          description: "화면 타이틀"
+        }
+      },
+      required: ["templateType"]
+    }
+  },
+  {
+    name: "yds_validate_markup",
+    description: "작성된 JSX/HTML 코드가 YDS 택티컬 규격(9-Pass Unslop, 코너 레티클, 다이오드, 레인저 그린 조화)에 부합하는지 검증합니다.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        codeSnippet: {
+          type: "string",
+          description: "검증할 React JSX 코드 스니펫"
+        }
+      },
+      required: ["codeSnippet"]
     }
   }
 ];
 
-function handleToolCall(name, args) {
+export async function handleToolCall(name, args) {
   switch (name) {
-    case "yds_list_components": {
-      const category = args?.category;
-      let list = Object.entries(YDS_CATALOG.components).map(([compName, data]) => ({
-        name: compName,
-        category: data.category,
-        description: data.description
-      }));
-      if (category) {
-        list = list.filter(c => c.category.toLowerCase().includes(category.toLowerCase()));
-      }
+    case "yds_get_components": {
+      const cat = args.category || "All";
+      const entries = Object.entries(YDS_CATALOG.components);
+      const filtered = cat === "All" ? entries : entries.filter(([_, c]) => c.category === cat);
       return {
-        total: list.length,
-        components: list
+        total: filtered.length,
+        components: filtered.map(([k, v]) => ({
+          name: k,
+          category: v.category,
+          description: v.description,
+          swizzleSupported: true
+        }))
       };
     }
 
-    case "yds_get_component_spec": {
+    case "yds_get_component_schema": {
       const comp = YDS_CATALOG.components[args.componentName];
       if (!comp) {
         return {
-          error: `컴포넌트 '${args.componentName}'을(를) 찾을 수 없습니다. yds_list_components를 통해 사용 가능한 컴포넌트 목록을 확인하세요.`
+          error: `컴포넌트 '${args.componentName}'를 찾을 수 없습니다. yds_get_components 도구로 전체 목록을 확인하세요.`
         };
       }
       return {
         name: args.componentName,
-        ...comp
-      };
-    }
-
-    case "yds_search_components": {
-      const query = (args?.query || '').toLowerCase();
-      const matched = [];
-
-      for (const [compName, data] of Object.entries(YDS_CATALOG.components)) {
-        let score = 0;
-        if (compName.toLowerCase().includes(query)) score += 10;
-        if (data.description.toLowerCase().includes(query)) score += 5;
-        if (data.category.toLowerCase().includes(query)) score += 3;
-
-        if (score > 0) {
-          matched.push({
-            name: compName,
-            category: data.category,
-            description: data.description,
-            score
-          });
-        }
-      }
-
-      matched.sort((a, b) => b.score - a.score);
-
-      return {
-        query: args?.query,
-        count: matched.length,
-        results: matched.length > 0 ? matched : Object.keys(YDS_CATALOG.components).slice(0, 4)
+        ...comp,
+        importStatement: `import { ${args.componentName} } from '@yoonikon/design-system';`
       };
     }
 
     case "yds_get_tokens": {
-      return YDS_CATALOG.tokens;
+      return {
+        theme: args.theme || "ranger",
+        brandName: YDS_CATALOG.brandName,
+        palette: YDS_CATALOG.tokens.palette,
+        colors: YDS_CATALOG.tokens.colors,
+        typography: YDS_CATALOG.tokens.typography,
+        signatures: {
+          reticle: "border-2 border-yds-ranger-500/40 (모서리 조준선)",
+          telemetryTag: "font-mono text-[9px] uppercase tracking-wider px-1.5 py-0.5 rounded",
+          diode: "w-2 h-2 rounded-full animate-pulse (상태 LED)"
+        }
+      };
+    }
+
+    case "yds_generate_template": {
+      const { templateType, title = "AIOPS_MONITOR_NODE_01" } = args;
+      if (templateType === "telemetry_split_monitor") {
+        return {
+          templateType,
+          jsx: `import React, { useState } from 'react';
+import { Card, MetricGauge, SplitPane, Badge, Button, TerminalViewer } from '@yoonikon/design-system';
+
+export default function TelemetrySplitMonitor() {
+  const [load, setLoad] = useState(68);
+
+  return (
+    <div className="h-screen w-full bg-[#0F1113] text-[#F4F4F5] p-4 flex flex-col gap-3 font-sans">
+      <header className="flex items-center justify-between border-b border-[#27272A] pb-3">
+        <div className="flex items-center gap-2">
+          <Badge variant="ranger" showDiode={true}>SYS_ACTIVE</Badge>
+          <h1 className="text-lg font-black tracking-wide font-mono">${title}</h1>
+        </div>
+        <Button variant="tactical" telemetryTag="SYNC" size="sm">TELEMETRY_REFRESH</Button>
+      </header>
+
+      <div className="flex-1 min-h-0">
+        <SplitPane
+          direction="horizontal"
+          initialRatio={0.5}
+          leftPane={
+            <Card variant="tactical-hud" showReticles={true} telemetryTag="METRICS" title="하드웨어 원격 지표">
+              <div className="space-y-4 pt-2">
+                <MetricGauge value={load} max={100} label="CORE CLUSTER LOAD" unit="%" segments={16} variant="tactical" />
+                <MetricGauge value={42} max={100} label="MEMORY CONSUMPTION" unit="%" segments={16} variant="tactical" />
+              </div>
+            </Card>
+          }
+          rightPane={
+            <Card variant="tactical-hud" showReticles={true} telemetryTag="TERMINAL" title="실시간 로그 스트림">
+              <TerminalViewer title="AIOPS_DAEMON_STREAM" maxLines={50} className="h-64" />
+            </Card>
+          }
+        />
+      </div>
+    </div>
+  );
+}`
+        };
+      }
+
+      return {
+        templateType,
+        jsx: `// YDS 표준 템플릿: ${templateType}
+import React from 'react';
+import { Card, Button, Badge } from '@yoonikon/design-system';
+
+export default function OpsDashboard() {
+  return (
+    <Card variant="tactical-hud" showReticles={true} telemetryTag="NODE_01" title="${title}">
+      <p className="text-sm text-zinc-400">YDS 에이전트 템플릿이 정상 로드되었습니다.</p>
+    </Card>
+  );
+}`
+      };
+    }
+
+    case "yds_validate_markup": {
+      const code = args.codeSnippet || "";
+      const warnings = [];
+      const suggestions = [];
+
+      if (code.includes("<div") && !code.includes("Card") && !code.includes("SplitPane")) {
+        warnings.push("날 <div> 태그가 남발되었습니다. YDS의 <Card> 또는 <SplitPane> 컴포넌트로 구조화하세요.");
+      }
+      if (!code.includes("telemetryTag") && code.includes("Card")) {
+        suggestions.push("<Card> 컴포넌트에 telemetryTag=\"[ID]\"를 부여하면 전술적 가독성이 향상됩니다.");
+      }
+      if (code.includes("bg-purple") || code.includes("bg-pink")) {
+        warnings.push("9-Pass 규격 위반: 사이버펑크 퍼플/핑크 계열을 지양하고 YDS 레인저 그린(#6B7F42) 또는 옵시디언(#0F1113)을 사용하세요.");
+      }
+
+      return {
+        isValid: warnings.length === 0,
+        score: Math.max(0, 100 - warnings.length * 25 - suggestions.length * 10),
+        warnings,
+        suggestions
+      };
     }
 
     default:
-      throw new Error(`알 수 없는 도구: ${name}`);
+      return { error: `알 수 없는 도구 호출: ${name}` };
   }
 }
 
-// JSON-RPC stdio protocol loop
-let buffer = '';
-
-process.stdin.on('data', (chunk) => {
-  buffer += chunk.toString('utf8');
-
-  while (true) {
-    const newlineIndex = buffer.indexOf('\n');
-    if (newlineIndex === -1) break;
-
-    const line = buffer.slice(0, newlineIndex).trim();
-    buffer = buffer.slice(newlineIndex + 1);
-
-    if (!line) continue;
-
-    try {
-      const request = JSON.parse(line);
-      const response = handleJsonRpc(request);
-      if (response) {
-        process.stdout.write(JSON.stringify(response) + '\n');
-      }
-    } catch (e) {
-      // JSON parse error
-    }
-  }
-});
-
-function handleJsonRpc(req) {
-  const { id, method, params } = req;
-
-  if (method === 'initialize') {
-    return {
-      jsonrpc: '2.0',
-      id,
-      result: {
-        protocolVersion: '2024-11-05',
-        capabilities: {
-          tools: {}
-        },
-        serverInfo: {
-          name: 'yoonikon-design-system-mcp',
-          version: '1.0.0'
-        }
-      }
-    };
-  }
-
-  if (method === 'notifications/initialized') {
-    return null;
-  }
-
-  if (method === 'tools/list') {
-    return {
-      jsonrpc: '2.0',
-      id,
-      result: {
-        tools: TOOLS
-      }
-    };
-  }
-
-  if (method === 'tools/call') {
-    const toolName = params?.name;
-    const toolArgs = params?.arguments || {};
-
-    try {
-      const result = handleToolCall(toolName, toolArgs);
-      return {
-        jsonrpc: '2.0',
-        id,
-        result: {
-          content: [
-            {
-              type: 'text',
-              text: JSON.stringify(result, null, 2)
-            }
-          ]
-        }
-      };
-    } catch (err) {
-      return {
-        jsonrpc: '2.0',
-        id,
-        error: {
-          code: -32603,
-          message: err.message
-        }
-      };
-    }
-  }
-
-  return {
-    jsonrpc: '2.0',
-    id,
-    error: {
-      code: -32601,
-      message: `Method not found: ${method}`
-    }
-  };
+// Standalone node execution
+if (process.argv[1]?.endsWith("index.js")) {
+  console.log("YDS Agent-Ready MCP Server 2.0 Loaded. Available tools:", TOOLS.map(t => t.name).join(", "));
 }

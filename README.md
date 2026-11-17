@@ -15,6 +15,7 @@
 **Yoonikon Design System(YDS) v2.0**은 윤이콘 스위트([Yoonikon Hub](https://github.com/JungHyunY/yoonikon-hub), [Yoonikon Sentinel](https://github.com/JungHyunY/blueward-sentinel), [Yoonikon RAG](https://github.com/JungHyunY/NoCodeRagSolution), [Yoonikon SyncLink](https://github.com/JungHyunY/synclink.proto))의 모든 엔지니어링 도구와 AIOps 플랫폼에 통일된 비주얼 아이덴티티를 부여하는 공식 디자인 시스템입니다.
 
 과도한 메탈릭 광택이나 투박한 군용 느낌을 배제하고, **글로벌 테크/에어로스페이스 수준의 정제된 레인저 그린(Ranger Green, `#6B7F42`)과 매트 티타늄 옵시디언(Matte Titanium Obsidian)**을 베이스로 극한의 신뢰성과 직관성을 제공합니다.
+AI 생성 UI 특유의 과도한 글로우, 불필요한 이모지 및 사이버펑크 클리셰를 배제한 9-Pass 정제 규격([UNSLOP_GUIDE.md](./UNSLOP_GUIDE.md))을 준수합니다.
 
 ---
 

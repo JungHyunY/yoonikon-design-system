@@ -11,15 +11,15 @@ export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> 
 export const Input = React.forwardRef<HTMLInputElement, InputProps>(
   ({ className, label, error, leftIcon, ...props }, ref) => {
     return (
-      <div className="w-full space-y-1.5 text-xs">
+      <div className="w-full space-y-1.5 text-xs text-left">
         {label && (
-          <label className="block font-bold text-slate-700 dark:text-slate-300">
+          <label className="block font-semibold tracking-[-0.01em] text-[#373431] dark:text-[#d9d4cc]">
             {label}
           </label>
         )}
         <div className="relative flex items-center">
           {leftIcon && (
-            <div className="absolute left-3.5 text-slate-400 pointer-events-none flex items-center">
+            <div className="absolute left-3.5 text-[#88837d] pointer-events-none flex items-center">
               {leftIcon}
             </div>
           )}
@@ -28,11 +28,12 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
             className={twMerge(
               clsx(
                 'w-full px-4 py-2.5 rounded-xl outline-none font-medium transition-all duration-200',
-                'bg-slate-50 dark:bg-yoonikon-titanium-900',
-                'border border-slate-300 dark:border-yoonikon-titanium-700',
-                'text-slate-900 dark:text-white',
-                'placeholder:text-slate-400',
-                'focus:border-yoonikon-olive-500 focus:ring-2 focus:ring-yoonikon-olive-500/20',
+                'bg-white dark:bg-[#141416]',
+                'border border-black/[0.1] dark:border-white/[0.1]',
+                'text-[#100f0e] dark:text-[#f6f1eb]',
+                'placeholder:text-[#88837d] dark:placeholder:text-[#6d6863]',
+                'shadow-[inset_0_1px_2px_rgba(0,0,0,0.03)] dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.04)]',
+                'focus:border-[#005b4b] dark:focus:border-[#3da591] focus:ring-2 focus:ring-[#005b4b]/20 dark:focus:ring-[#3da591]/20',
                 leftIcon ? 'pl-10' : 'pl-4',
                 error && 'border-rose-500 focus:border-rose-500 focus:ring-rose-500/20',
                 className

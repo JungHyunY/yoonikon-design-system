@@ -3,79 +3,65 @@ import { clsx } from 'clsx';
 import { twMerge } from 'tailwind-merge';
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: 'primary' | 'secondary' | 'glow' | 'ghost' | 'danger' | 'outline' | 'tactical';
+  variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger' | 'tactical';
   size?: 'sm' | 'md' | 'lg';
   isLoading?: boolean;
-  leftIcon?: React.ReactNode;
-  rightIcon?: React.ReactNode;
-  telemetryTag?: string;
   showDiode?: boolean;
+  telemetryTag?: string;
 }
 
-export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  (
-    {
-      className,
-      variant = 'primary',
-      size = 'md',
-      isLoading = false,
-      leftIcon,
-      rightIcon,
-      telemetryTag,
-      showDiode = false,
-      children,
-      disabled,
-      ...props
-    },
-    ref
-  ) => {
-    const baseStyles = 'relative inline-flex items-center justify-center font-bold transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-yoonikon-olive-500/50 disabled:opacity-45 disabled:cursor-not-allowed select-none active:scale-[0.98] active:translate-y-0.5 tracking-tight';
+export const Button: React.FC<ButtonProps> = ({
+  className,
+  variant = 'primary',
+  size = 'md',
+  isLoading = false,
+  showDiode = false,
+  telemetryTag,
+  children,
+  disabled,
+  ...props
+}) => {
+  const baseStyles =
+    'relative inline-flex items-center justify-center font-semibold tracking-[-0.01em] rounded-xl transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#005b4b]/50 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#0a0a0b] disabled:opacity-45 disabled:pointer-events-none cursor-pointer active:scale-[0.985] select-none';
 
-    const sizeStyles = {
-      sm: 'text-xs px-3 py-1.5 gap-1.5 rounded-lg',
-      md: 'text-xs px-4 py-2.5 gap-2 rounded-xl',
-      lg: 'text-sm px-5 py-3 gap-2.5 rounded-xl'
-    };
+  const variants = {
+    primary:
+      'bg-gradient-to-b from-[#006956] to-[#005b4b] hover:from-[#007863] hover:to-[#006352] text-[#f6f1eb] border border-[#004136] dark:border-[#3da591]/30 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.22),0_2px_8px_-2px_rgba(0,91,75,0.45)]',
+    secondary:
+      'bg-[#ffedcb]/35 dark:bg-[#ffedcb]/[0.12] hover:bg-[#ffedcb]/55 dark:hover:bg-[#ffedcb]/[0.18] text-[#6b4912] dark:text-[#ffedcb] border border-[#c58f2c]/30 dark:border-[#ffedcb]/25 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.25)]',
+    outline:
+      'bg-white/60 dark:bg-white/[0.03] border border-black/[0.12] dark:border-white/[0.12] text-[#100f0e] dark:text-[#f6f1eb] hover:border-[#005b4b] dark:hover:border-[#3da591]/60 hover:bg-[#005b4b]/[0.04] dark:hover:bg-[#3da591]/[0.08] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)]',
+    ghost:
+      'bg-transparent text-[#524d49] dark:text-[#beb9b3] hover:text-[#100f0e] dark:hover:text-[#f6f1eb] hover:bg-black/[0.05] dark:hover:bg-white/[0.06]',
+    danger:
+      'bg-gradient-to-b from-rose-500 to-rose-600 hover:from-rose-600 hover:to-rose-700 text-white border border-rose-700/50 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.22),0_2px_8px_-2px_rgba(225,29,72,0.4)]',
+    tactical:
+      'bg-[#100f0e] dark:bg-[#1a1a1d] hover:bg-[#1f1d1b] dark:hover:bg-[#222226] text-[#f6f1eb] border border-black/80 dark:border-white/[0.14] font-mono tracking-wider uppercase text-[11px] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.12)]'
+  };
 
-    const variantStyles = {
-      primary: 'bg-gradient-to-r from-yoonikon-olive-700 via-yoonikon-olive-600 to-yoonikon-olive-500 hover:from-yoonikon-olive-600 hover:to-yoonikon-olive-400 text-white shadow-lg shadow-yoonikon-olive-950/30 border border-yoonikon-olive-400/40 font-extrabold',
-      secondary: 'bg-slate-100 hover:bg-slate-200 dark:bg-yoonikon-titanium-800 dark:hover:bg-yoonikon-titanium-700 text-slate-900 dark:text-yoonikon-titanium-100 border border-slate-300 dark:border-yoonikon-titanium-700 shadow-sm',
-      glow: 'bg-gradient-to-r from-yoonikon-olive-600 via-[#8A9A5B] to-amber-600 text-white shadow-glow-olive hover:brightness-110 border border-yoonikon-olive-400/50 font-extrabold',
-      ghost: 'bg-transparent hover:bg-slate-200/70 dark:hover:bg-yoonikon-titanium-800/80 text-slate-700 dark:text-yoonikon-titanium-300 border border-transparent hover:border-slate-300 dark:hover:border-yoonikon-titanium-700',
-      danger: 'bg-rose-600 hover:bg-rose-700 text-white shadow-md shadow-rose-950/20 border border-rose-400/30',
-      outline: 'bg-transparent border border-yoonikon-olive-600/60 dark:border-yoonikon-olive-500/50 hover:bg-yoonikon-olive-500/10 text-yoonikon-olive-800 dark:text-yoonikon-olive-300 font-bold',
-      tactical: 'bg-[#18181b] hover:bg-[#27272a] text-[#f4f4f5] border-y border-yoonikon-olive-500/70 border-x-2 border-x-[#6b7f42] font-mono shadow-md hover:shadow-yoonikon-olive-900/30'
-    };
+  const sizes = {
+    sm: 'text-xs px-3 py-1.5 gap-1.5 rounded-lg',
+    md: 'text-xs px-4 py-2.5 gap-2 rounded-xl',
+    lg: 'text-sm px-5 py-3 gap-2.5 rounded-xl'
+  };
 
-    return (
-      <button
-        ref={ref}
-        disabled={disabled || isLoading}
-        className={twMerge(clsx(baseStyles, sizeStyles[size], variantStyles[variant], className))}
-        {...props}
-      >
-        {/* Subtle status diode */}
-        {showDiode && !isLoading && (
-          <span className="relative flex h-2 w-2 mr-0.5">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-          </span>
-        )}
-        {isLoading ? (
-          <span className="w-3.5 h-3.5 border-2 border-current border-t-transparent rounded-full animate-spin" />
-        ) : (
-          leftIcon
-        )}
-        <span>{children}</span>
-        {telemetryTag && (
-          <span className="ml-1 px-1.5 py-0.2 rounded text-[9px] font-mono font-bold uppercase tracking-wider bg-black/30 dark:bg-white/10 text-current opacity-80 border border-current/20">
-            {telemetryTag}
-          </span>
-        )}
-        {!isLoading && rightIcon}
-      </button>
-    );
-  }
-);
-
-Button.displayName = 'Button';
+  return (
+    <button
+      className={twMerge(clsx(baseStyles, variants[variant], sizes[size], className))}
+      disabled={disabled || isLoading}
+      {...props}
+    >
+      {isLoading && (
+        <svg className="animate-spin -ml-0.5 mr-1.5 h-3.5 w-3.5 text-current" fill="none" viewBox="0 0 24 24">
+          <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="3" />
+          <path
+            className="opacity-85"
+            fill="currentColor"
+            d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+          />
+        </svg>
+      )}
+      {children}
+    </button>
+  );
+};

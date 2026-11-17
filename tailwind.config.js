@@ -9,40 +9,81 @@ export default {
     extend: {
       colors: {
         yoonikon: {
-          // Tactical Olive Green (국방색)
+          // Core Brand 4-Color Foundation
+          palette: {
+            ivory: '#f6f1eb',
+            stone: '#beb9b3',
+            gold: '#ffedcb',
+            teal: '#005b4b',
+          },
+          // Pine Teal (#005B4B)
+          teal: {
+            50: '#edf7f4',
+            100: '#d7ece6',
+            200: '#b2ded4',
+            300: '#83cabd',
+            400: '#3da591',
+            500: '#005b4b',
+            600: '#005042',
+            700: '#004136',
+            800: '#00332b',
+            900: '#002620',
+            950: '#001411',
+          },
+          // Backward-compatible olive mapped to new Pine Teal palette
           olive: {
-            50: '#f6f7f2',
-            100: '#e9ebe2',
-            200: '#d4d9c7',
-            300: '#b8c2a3',
-            400: '#8a9a5b',
-            500: '#6b7f42', // Core Tactical Olive / 국방색 메인
-            600: '#556832',
-            700: '#425126',
-            800: '#323d1e',
-            900: '#232b16',
-            950: '#141a0d',
+            50: '#edf7f4',
+            100: '#d7ece6',
+            200: '#b2ded4',
+            300: '#83cabd',
+            400: '#3da591',
+            500: '#005b4b',
+            600: '#005042',
+            700: '#004136',
+            800: '#00332b',
+            900: '#002620',
+            950: '#001411',
           },
-          // Matte Titanium
+          // Warm Stone (#BEB9B3 & #F6F1EB)
+          stone: {
+            50: '#f6f1eb',
+            100: '#ebe6df',
+            200: '#d9d4cc',
+            300: '#beb9b3',
+            400: '#a39e98',
+            500: '#88837d',
+            600: '#6d6863',
+            700: '#524d49',
+            800: '#373431',
+            900: '#1f1d1b',
+            950: '#100f0e',
+          },
+          // Backward-compatible titanium mapped to Warm Stone
           titanium: {
-            50: '#fafafa',
-            100: '#f4f4f5',
-            200: '#e4e4e7',
-            300: '#d4d4d8',
-            400: '#a1a1aa',
-            500: '#71717a',
-            600: '#52525b',
-            700: '#3f3f46',
-            800: '#27272a',
-            900: '#18181b',
-            950: '#0f1113', // Deep Field Obsidian
+            50: '#f6f1eb',
+            100: '#ebe6df',
+            200: '#d9d4cc',
+            300: '#beb9b3',
+            400: '#a39e98',
+            500: '#88837d',
+            600: '#6d6863',
+            700: '#524d49',
+            800: '#373431',
+            900: '#1f1d1b',
+            950: '#100f0e',
           },
-          // Tactical Accents
+          // Warm Gold / Cream (#FFEDCB)
           gold: {
-            400: '#fbbf24',
-            500: '#dda15e', // Field Sand Gold
-            600: '#d97706',
-          }
+            50: '#fffcf7',
+            100: '#fff7e8',
+            200: '#ffedcb',
+            300: '#fde0a6',
+            400: '#f5cb74',
+            500: '#ffedcb',
+            600: '#c58f2c',
+            700: '#9b6c1f',
+          },
+          ivory: '#f6f1eb',
         }
       },
       fontFamily: {
@@ -50,8 +91,10 @@ export default {
         mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
       },
       boxShadow: {
-        'glow-olive': '0 0 20px -3px rgba(107, 127, 66, 0.4)',
-        'glow-titanium': '0 0 20px -3px rgba(212, 212, 216, 0.2)',
+        'glow-teal': '0 0 20px -3px rgba(0, 91, 75, 0.45)',
+        'glow-olive': '0 0 20px -3px rgba(0, 91, 75, 0.45)',
+        'glow-gold': '0 0 20px -3px rgba(255, 237, 203, 0.5)',
+        'glow-titanium': '0 0 20px -3px rgba(190, 185, 179, 0.25)',
       }
     },
   },

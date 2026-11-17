@@ -1,80 +1,158 @@
+export const yoonikonColors = {
+  ivory: '#f6f1eb',
+  stone: '#beb9b3',
+  gold: '#ffedcb',
+  teal: '#005b4b',
+} as const;
+
 export const colors = {
+  // Core 4-Color Brand Foundation
+  palette: yoonikonColors,
+
   brand: {
-    // Core Ranger Green (레인저 그린) Brand Tokens
+    // Core Pine Teal (메인 브랜드 토큰 #005B4B)
+    pineTeal: {
+      50: '#edf7f4',
+      100: '#d7ece6',
+      200: '#b2ded4',
+      300: '#83cabd',
+      400: '#3da591',
+      500: '#005b4b', // Core Brand Primary
+      600: '#005042',
+      700: '#004136',
+      800: '#00332b',
+      900: '#002620',
+      950: '#001411',
+    },
+    teal: {
+      50: '#edf7f4',
+      100: '#d7ece6',
+      200: '#b2ded4',
+      300: '#83cabd',
+      400: '#3da591',
+      500: '#005b4b',
+      600: '#005042',
+      700: '#004136',
+      800: '#00332b',
+      900: '#002620',
+      950: '#001411',
+    },
+    // Backward-compatible alias for existing components
     rangerGreen: {
-      50: '#f6f7f2',
-      100: '#e9ebe2',
-      200: '#d4d9c7',
-      300: '#b8c2a3',
-      400: '#8a9a5b',
-      500: '#6b7f42', // Core Ranger Green / 레인저 그린 메인
-      600: '#556832',
-      700: '#425126',
-      800: '#323d1e',
-      900: '#232b16',
-      950: '#141a0d',
+      50: '#edf7f4',
+      100: '#d7ece6',
+      200: '#b2ded4',
+      300: '#83cabd',
+      400: '#3da591',
+      500: '#005b4b',
+      600: '#005042',
+      700: '#004136',
+      800: '#00332b',
+      900: '#002620',
+      950: '#001411',
     },
-    // Backward-compatible alias
     olive: {
-      50: '#f6f7f2',
-      100: '#e9ebe2',
-      200: '#d4d9c7',
-      300: '#b8c2a3',
-      400: '#8a9a5b',
-      500: '#6b7f42',
-      600: '#556832',
-      700: '#425126',
-      800: '#323d1e',
-      900: '#232b16',
-      950: '#141a0d',
+      50: '#edf7f4',
+      100: '#d7ece6',
+      200: '#b2ded4',
+      300: '#83cabd',
+      400: '#3da591',
+      500: '#005b4b',
+      600: '#005042',
+      700: '#004136',
+      800: '#00332b',
+      900: '#002620',
+      950: '#001411',
     },
+    // Warm Stone Neutrals (#BEB9B3 & #F6F1EB)
+    warmStone: {
+      50: '#f6f1eb', // Warm Ivory Surface
+      100: '#ebe6df',
+      200: '#d9d4cc',
+      300: '#beb9b3', // Muted Stone Neutral / Border
+      400: '#a39e98',
+      500: '#88837d',
+      600: '#6d6863',
+      700: '#524d49',
+      800: '#373431',
+      900: '#1f1d1b',
+      950: '#100f0e',
+    },
+    stone: {
+      50: '#f6f1eb',
+      100: '#ebe6df',
+      200: '#d9d4cc',
+      300: '#beb9b3',
+      400: '#a39e98',
+      500: '#88837d',
+      600: '#6d6863',
+      700: '#524d49',
+      800: '#373431',
+      900: '#1f1d1b',
+      950: '#100f0e',
+    },
+    // Backward-compatible alias for titanium
     titanium: {
-      50: '#fafafa',
-      100: '#f4f4f5',
-      200: '#e4e4e7',
-      300: '#d4d4d8',
-      400: '#a1a1aa',
-      500: '#71717a',
-      600: '#52525b',
-      700: '#3f3f46',
-      800: '#27272a',
-      900: '#18181b',
-      950: '#0f1113', // Matte Field Obsidian
+      50: '#f6f1eb',
+      100: '#ebe6df',
+      200: '#d9d4cc',
+      300: '#beb9b3',
+      400: '#a39e98',
+      500: '#88837d',
+      600: '#6d6863',
+      700: '#524d49',
+      800: '#373431',
+      900: '#1f1d1b',
+      950: '#100f0e',
+    },
+    // Warm Gold & Cream Accents (#FFEDCB)
+    warmGold: {
+      50: '#fffcf7',
+      100: '#fff7e8',
+      200: '#ffedcb', // Accent Pale Gold
+      300: '#fde0a6',
+      400: '#f5cb74',
+      500: '#e5b144',
+      600: '#c58f2c',
+      700: '#9b6c1f',
+      800: '#755018',
+      900: '#523712',
     },
     gold: {
-      400: '#fbbf24',
-      500: '#dda15e', // Field Sand Gold
-      600: '#d97706',
+      200: '#ffedcb',
+      400: '#f5cb74',
+      500: '#ffedcb', // Warm Gold Accent
+      600: '#c58f2c',
     }
   },
   // Dark & Light Surface & Typography Tokens
   dark: {
-    surface: '#0f1113',
-    surfaceSubtle: '#18181b',
-    card: '#1e2024',
-    border: '#27272a',
-    // Dark Mode Text Hierarchy (고대비 화이트/실버)
-    textPrimary: '#f4f4f5',   // High Contrast Crisp White
-    textSecondary: '#a1a1aa', // Medium Titanium Gray
-    textMuted: '#71717a',     // Subtle Slate
-    textAccent: '#9bb068',    // High-visibility light olive on dark
+    surface: '#100f0e',
+    surfaceSubtle: '#1f1d1b',
+    card: '#242220',
+    border: '#373431',
+    // Dark Mode Text Hierarchy
+    textPrimary: '#f6f1eb',   // Warm Ivory White (#f6f1eb)
+    textSecondary: '#beb9b3', // Warm Stone Gray (#beb9b3)
+    textMuted: '#88837d',
+    textAccent: '#3da591',    // Teal Accent
   },
   light: {
-    surface: '#f6f7f2',
-    surfaceSubtle: '#e9ebe2',
+    surface: '#f6f1eb',       // Warm Ivory Light Surface (#f6f1eb)
+    surfaceSubtle: '#ebe6df',
     card: '#ffffff',
-    border: '#d4d9c7',
-    // Light Mode Text Hierarchy (선명한 딥 옵시디언 차콜)
-    textPrimary: '#0f1113',   // Deep Matte Obsidian Charcoal
-    textSecondary: '#52525b', // Slate Graphite
-    textMuted: '#71717a',     // Subtle Muted Gray
-    textAccent: '#4d5d28',    // Crisp deep olive on light
+    border: '#beb9b3',        // Warm Stone Border (#beb9b3)
+    // Light Mode Text Hierarchy
+    textPrimary: '#100f0e',   // Deep Charcoal
+    textSecondary: '#524d49',
+    textMuted: '#88837d',
+    textAccent: '#005b4b',    // Core Pine Teal Accent (#005b4b)
   },
   semantic: {
-    success: '#6b7f42', // Tactical Olive Clean
-    warning: '#dda15e', // Field Sand Gold
+    success: '#005b4b', // Core Pine Teal
+    warning: '#ffedcb', // Warm Gold Accent
     danger: '#ef4444',
-    info: '#8a9a5b'
+    info: '#3da591'
   }
 } as const;
 
