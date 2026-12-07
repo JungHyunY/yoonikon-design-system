@@ -152,7 +152,7 @@ const SUITE_SERVICES = [
   { name: 'Yoonikon Hub', port: '5500', domain: 'Control Center & Gateway', status: 'ONLINE', latency: '4ms' },
   { name: 'Yoonikon One', port: '5900', domain: 'Unified Workspace Portal', status: 'ONLINE', latency: '7ms' },
   { name: 'Design System (YDS)', port: '5100', domain: 'UI & Token Architecture', status: 'ACTIVE', latency: '2ms' },
-  { name: 'NoCode RAG Engine', port: '5000', domain: 'Enterprise AI Knowledge Base', status: 'ONLINE', latency: '11ms' },
+  { name: 'NoCode RAG Engine', port: '5000', domain: 'Core AI Knowledge Base', status: 'ONLINE', latency: '11ms' },
   { name: 'PacketLens', port: '5300', domain: 'Deep Network Telemetry', status: 'ONLINE', latency: '5ms' },
   { name: 'TrueValue', port: '5200', domain: 'Quantitative Valuation Suite', status: 'ONLINE', latency: '8ms' },
   { name: 'Yoonikon Orbit', port: '5400', domain: 'Project & Sprint Topology', status: 'ONLINE', latency: '6ms' },
@@ -257,7 +257,7 @@ export const App: React.FC = () => {
         }
       },
       {
-        title: 'Enterprise Patterns — 실전 대시보드 및 AI 코파일럿 패턴',
+        title: 'Core Patterns — 실전 대시보드 및 AI 코파일럿 패턴',
         category: 'Navigation',
         action: () => {
           setActiveTab('patterns');
@@ -452,7 +452,7 @@ export const App: React.FC = () => {
                 </h1>
 
                 <p className="text-sm sm:text-base text-[#524d49] dark:text-[#beb9b3] leading-relaxed max-w-2xl font-normal">
-                  유니콘 디자인 시스템(YDS)은 엔터프라이즈 AI·데이터·관제 인터페이스를 위해 설계된 하이엔드 디자인 언어입니다.
+                  유니콘 디자인 시스템(YDS)은 코어 AI·데이터·관제 인터페이스를 위해 설계된 하이엔드 디자인 언어입니다.
                   깊이감 있는 <strong className="text-[#005b4b] dark:text-[#83cabd] font-semibold">파인 틸(#005B4B)</strong>과
                   은은한 <strong className="text-[#9b6c1f] dark:text-[#ffedcb] font-semibold">샴페인 골드(#FFEDCB)</strong>,
                   눈의 피로를 줄이는 <strong className="text-[#100f0e] dark:text-[#f6f1eb] font-semibold">웜 아이보리(#F6F1EB) & 옵시디언(#0A0A0B)</strong>으로
@@ -1538,7 +1538,7 @@ export const App: React.FC = () => {
         )}
 
         {/* ============================================================
-            TAB 5: ENTERPRISE PATTERNS (REAL-WORLD COMPOSITIONS)
+            TAB 5: CORE PATTERNS (REAL-WORLD COMPOSITIONS)
            ============================================================ */}
         {activeTab === 'patterns' && (
           <div className="space-y-12 animate-fadeIn">
@@ -1547,10 +1547,10 @@ export const App: React.FC = () => {
                 PRODUCTION BLUEPRINTS
               </Badge>
               <h1 className="text-3xl font-extrabold tracking-[-0.03em] mt-2">
-                Enterprise Interface Patterns
+                Core Interface Patterns
               </h1>
               <p className="text-sm text-[#524d49] dark:text-[#beb9b3] mt-1">
-                YDS 토큰과 컴포넌트를 결합하여 구현한 실제 엔터프라이즈 제품 화면 레퍼런스입니다.
+                YDS 토큰과 컴포넌트를 결합하여 구현한 실제 코어 제품 화면 레퍼런스입니다.
               </p>
             </div>
 

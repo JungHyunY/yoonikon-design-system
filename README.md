@@ -1,8 +1,8 @@
 # Yoonikon Design System (YDS) 🛡️
 
-> **Enterprise Workspace UI & Multi-Theme Design System for the Yoonikon Suite**
+> **Core Workspace UI & Multi-Theme Design System for the Yoonikon Suite**
 
-[![Version: 2.0.0](https://img.shields.io/badge/Version-v2.0.0_Enterprise-6b7f42.svg)](https://github.com/JungHyunY/yoonikon-design-system)
+[![Version: 2.1.0](https://img.shields.io/badge/Version-v2.1.0_Core-6b7f42.svg)](https://github.com/JungHyunY/yoonikon-design-system)
 [![React: 19](https://img.shields.io/badge/React-v19.0-61DAFB.svg)](https://react.dev/)
 [![TypeScript: 5](https://img.shields.io/badge/TypeScript-v5.7-3178C6.svg)](https://www.typescriptlang.org/)
 [![Tailwind: v3](https://img.shields.io/badge/TailwindCSS-v3.4-38B2AC.svg)](https://tailwindcss.com/)
@@ -57,7 +57,7 @@ AI 생성 UI 특유의 과도한 글로우, 불필요한 이모지 및 사이버
   - Muted Text: `#71717A` (연한 그레이)
   - Accent Text: `#4D5D28` (화이트 표면 위 최적 가독성 딥 레인저 그린)
 
-### 3. 엔터프라이즈 UI 특징 (Design Signatures)
+### 3. 코어 UI 특징 (Design Signatures)
 - **Corner Reticles (`[ ]`)**: 패널 모서리에 2px 두께의 조준선(레티클)을 배치하여 전문 관제 콘솔의 분위기 연출
 - **Telemetry Tag Notches**: `[SYS_OK]`, `[RUN]`, `[DIAG]` 등 8~9px 모노스페이스 도그택 뱃지
 - **Diode Status Indicator**: 컴포넌트 좌측에 배치된 1.5px 크기의 은은한 펄스 점멸 LED
@@ -100,7 +100,7 @@ import { Card } from '@yoonikon/design-system';
 </Card>
 ```
 
-### 3. `Button` (엔터프라이즈 액션 버튼)
+### 3. `Button` (코어 액션 버튼)
 레인저 그린 글로우, 다이오드 인디케이터, 텔레메트리 숏태그를 지원하는 고기능성 버튼입니다.
 
 ```tsx
