@@ -47,7 +47,7 @@ export const Drawer: React.FC<DrawerProps> = ({
       {/* Drawer Container */}
       <div
         ref={drawerRef}
-        className={`fixed top-0 bottom-0 ${position === 'right' ? 'right-0' : 'left-0'} ${width} bg-[#0F1113] border-l border-[#27272A] shadow-2xl flex flex-col z-50 font-sans ${className}`}
+        className={`fixed top-0 bottom-0 ${position === 'right' ? 'right-0' : 'left-0'} ${width} max-w-[100vw] bg-[#0F1113] border-l border-[#27272A] shadow-2xl flex flex-col z-50 font-sans ${className}`}
       >
         {/* Corner Reticles */}
         <div className="absolute top-2 left-2 w-2 h-2 border-t-2 border-l-2 border-[#6B7F42] pointer-events-none" />

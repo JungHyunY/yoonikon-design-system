@@ -5,6 +5,7 @@ export interface SplitPaneProps {
   initialRatio?: number; // 0.1 to 0.9
   minRatio?: number;
   maxRatio?: number;
+  stackOnMobile?: boolean;
   leftPane: React.ReactNode;
   rightPane: React.ReactNode;
   className?: string;
@@ -16,6 +17,7 @@ export const SplitPane: React.FC<SplitPaneProps> = ({
   initialRatio = 0.5,
   minRatio = 0.15,
   maxRatio = 0.85,
+  stackOnMobile = true,
   leftPane,
   rightPane,
   className = '',
@@ -23,9 +25,19 @@ export const SplitPane: React.FC<SplitPaneProps> = ({
 }) => {
   const [ratio, setRatio] = useState(initialRatio);
   const [isDragging, setIsDragging] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
-  const isHorizontal = direction === 'horizontal';
+  useEffect(() => {
+    if (!stackOnMobile || typeof window === 'undefined') return;
+    const mq = window.matchMedia('(max-width: 767px)');
+    const sync = () => setIsMobile(mq.matches);
+    sync();
+    mq.addEventListener?.('change', sync);
+    return () => mq.removeEventListener?.('change', sync);
+  }, [stackOnMobile]);
+
+  const isHorizontal = direction === 'horizontal' && !isMobile;
 
   const handlePointerDown = useCallback((e: React.PointerEvent) => {
     e.preventDefault();

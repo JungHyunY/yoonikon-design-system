@@ -60,14 +60,14 @@ export const Modal: React.FC<ModalProps> = ({
       onClick={(e) => {
         if (e.target === overlayRef.current) onClose();
       }}
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md animate-fadeIn"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-2 sm:p-4 bg-black/75 backdrop-blur-md animate-fadeIn"
       role="dialog"
       aria-modal="true"
     >
       <div
         className={twMerge(
           clsx(
-            'w-full flex flex-col rounded-3xl overflow-hidden transition-all duration-200',
+            'w-full flex flex-col rounded-t-2xl sm:rounded-3xl overflow-hidden max-h-[92dvh] transition-all duration-200',
             'bg-[#f6f1eb] dark:bg-[#100f0e]',
             'border border-[#beb9b3]/60 dark:border-[#373431]',
             'shadow-2xl shadow-black/40',
@@ -79,7 +79,7 @@ export const Modal: React.FC<ModalProps> = ({
       >
         {/* Header */}
         {(title || showCloseButton) && (
-          <div className="flex items-start justify-between px-6 py-5 border-b border-[#beb9b3]/40 dark:border-[#373431]/80">
+          <div className="flex items-start justify-between px-4 py-3.5 sm:px-6 sm:py-5 border-b border-[#beb9b3]/40 dark:border-[#373431]/80">
             <div>
               {title && (
                 <h3 className="text-base font-extrabold tracking-tight text-slate-900 dark:text-[#f6f1eb]">
@@ -105,13 +105,13 @@ export const Modal: React.FC<ModalProps> = ({
         )}
 
         {/* Content Body */}
-        <div className="flex-1 px-6 py-5 overflow-y-auto max-h-[75vh]">
+        <div className="flex-1 px-4 py-4 sm:px-6 sm:py-5 overflow-y-auto max-h-[75dvh]">
           {children}
         </div>
 
         {/* Footer */}
         {footer && (
-          <div className="px-6 py-4 bg-slate-100/60 dark:bg-[#18181b]/60 border-t border-[#beb9b3]/40 dark:border-[#373431]/80 flex items-center justify-end gap-3">
+          <div className="px-4 py-3 sm:px-6 sm:py-4 bg-slate-100/60 dark:bg-[#18181b]/60 border-t border-[#beb9b3]/40 dark:border-[#373431]/80 flex flex-wrap items-center justify-end gap-2 sm:gap-3">
             {footer}
           </div>
         )}
