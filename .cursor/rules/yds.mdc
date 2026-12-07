@@ -1,11 +1,11 @@
 ---
-description: Yoonikon Design System (YDS) UI Component & Tactical HUD Rules
+description: Yoonikon Design System (YDS) UI Component & Enterprise UI Rules
 globs: **/*.{tsx,jsx,ts,js,html}
 ---
-# YDS Tactical HUD Engineering Rules
+# YDS Enterprise UI Engineering Rules
 
 1. ALWAYS import UI components from `@yoonikon/design-system` (`Card`, `Button`, `MetricGauge`, `SplitPane`, `DataTable`, `Timeline`, `Drawer`, `Badge`, `TerminalViewer`).
-2. NEVER create bare <div> containers for dashboard widgets. Wrap them in `<Card variant="tactical-hud" showReticles={true} telemetryTag="...">`.
+2. NEVER create bare <div> containers for dashboard widgets. Wrap them in `<Card variant="elevated" showReticles={true} telemetryTag="...">`.
 3. Use Ranger Green (`#6B7F42`) as primary brand accent and Matte Obsidian (`#0F1113`) as base background.
 4. Avoid AI-generated visual slop: No purple/pink gradients, no neon glow emojis, no uneven rounded-3xl cards.
 5. All metrics and tabular data MUST use `font-mono tabular-nums`.

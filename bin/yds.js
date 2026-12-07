@@ -101,12 +101,12 @@ function handleAgentInit() {
   const cursorDir = path.join(cwd, '.cursor', 'rules');
   fs.mkdirSync(cursorDir, { recursive: true });
   const cursorRule = `---
-description: Yoonikon Design System (YDS) UI Component & Tactical HUD Rules
+description: Yoonikon Design System (YDS) UI Component & Enterprise UI Rules
 globs: **/*.{tsx,jsx,ts,js,html}
 ---
-# YDS Tactical HUD Engineering Rules
+# YDS Enterprise UI Engineering Rules
 1. ALWAYS import UI components from '@yoonikon/design-system' (Card, Button, MetricGauge, SplitPane, DataTable, Timeline, Drawer, Badge).
-2. NEVER use raw <div> wrappers for structured content. Use <Card variant="tactical-hud" telemetryTag="...">.
+2. NEVER use raw <div> wrappers for structured content. Use <Card variant="elevated" telemetryTag="...">.
 3. Primary brand color is Ranger Green (#6B7F42) and base background is Matte Obsidian (#0F1113).
 4. Strictly follow the 9-Pass Unslop standard: No cyber-purple gradients, no neon glow emojis.
 5. All numeric telemetry metrics and logs MUST use font-mono tabular-nums.

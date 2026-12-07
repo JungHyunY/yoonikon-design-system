@@ -9,7 +9,7 @@
   <rect width="500" height="500" rx="80" fill="#f6f1eb" />
   <rect width="494" height="494" x="3" y="3" rx="77" fill="none" stroke="#beb9b3" stroke-width="2" />
 
-  <!-- Tactical Corner Pinstripes (Pine Teal #005B4B) -->
+  <!-- Corner Pinstripes (Pine Teal #005B4B) -->
   <line x1="45" y1="45" x2="115" y2="45" stroke="#005b4b" stroke-width="3" stroke-linecap="round" />
   <line x1="45" y1="45" x2="45" y2="115" stroke="#005b4b" stroke-width="3" stroke-linecap="round" />
   <line x1="455" y1="455" x2="385" y2="455" stroke="#005b4b" stroke-width="3" stroke-linecap="round" />
@@ -56,6 +56,6 @@
     YOONIKON
   </text>
   <text x="250" y="445" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', monospace" font-weight="700" font-size="12" letter-spacing="6" fill="#005b4b">
-    PINE TEAL // TACTICAL SUITE
+    PINE TEAL // YOONIKON SUITE
   </text>
 </svg>

@@ -3,7 +3,7 @@ import { clsx } from 'clsx';
 import { twMerge } from 'tailwind-merge';
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger' | 'tactical';
+  variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger' | 'dark';
   size?: 'sm' | 'md' | 'lg';
   isLoading?: boolean;
   showDiode?: boolean;
@@ -35,7 +35,7 @@ export const Button: React.FC<ButtonProps> = ({
       'bg-transparent text-[#524d49] dark:text-[#beb9b3] hover:text-[#100f0e] dark:hover:text-[#f6f1eb] hover:bg-black/[0.05] dark:hover:bg-white/[0.06]',
     danger:
       'bg-gradient-to-b from-rose-500 to-rose-600 hover:from-rose-600 hover:to-rose-700 text-white border border-rose-700/50 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.22),0_2px_8px_-2px_rgba(225,29,72,0.4)]',
-    tactical:
+    dark:
       'bg-[#100f0e] dark:bg-[#1a1a1d] hover:bg-[#1f1d1b] dark:hover:bg-[#222226] text-[#f6f1eb] border border-black/80 dark:border-white/[0.14] font-mono tracking-wider uppercase text-[11px] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.12)]'
   };
 

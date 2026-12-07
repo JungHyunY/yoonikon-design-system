@@ -3,7 +3,7 @@
   "name": "@yoonikon/design-system",
   "version": "2.1.0",
   "agentDirectives": {
-    "role": "Mission-Critical Tactical HUD Frontend Engineer",
+    "role": "Enterprise Workspace Frontend Engineer",
     "framework": "React 19, TypeScript 5, Tailwind CSS v3",
     "palette": {
       "primary": "#6B7F42",
@@ -14,7 +14,7 @@
     },
     "coreRules": [
       "1. NEVER use raw <div> wrappers for structured content. ALWAYS use <Card>, <SplitPane>, or <Drawer>.",
-      "2. ALWAYS assign a telemetryTag='[TAG]' to Cards, Buttons, and Tables for tactical AIOps context.",
+      "2. ALWAYS assign a telemetryTag='[TAG]' to Cards, Buttons, and Tables for enterprise AIOps context.",
       "3. NEVER use cyber-purple, neon-pink, or generic rounded-3xl pastel containers.",
       "4. ALWAYS use JetBrains Mono or tabular-nums for numeric telemetry metrics, logs, and codes.",
       "5. ALWAYS leverage <MetricGauge> for percentage, load, or queue metrics instead of default HTML progress bars.",

@@ -48,7 +48,7 @@ export const Timeline: React.FC<TimelineProps> = ({ events, className = '' }) =>
 
   return (
     <div className={`relative pl-4 space-y-4 font-sans ${className}`}>
-      {/* Central Tactical Line */}
+      {/* Central Timeline Line */}
       <div className="absolute left-[7px] top-2 bottom-2 w-[1px] bg-[#27272A]" />
 
       {events.map((evt) => {

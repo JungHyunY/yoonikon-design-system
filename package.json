@@ -2,7 +2,7 @@
   "name": "@yoonikon/design-system",
   "version": "2.1.0",
   "private": false,
-  "description": "Unified Tactical HUD Design System & Agent-Ready UI Architecture for Yoonikon Suite",
+  "description": "Unified Enterprise Design System & Agent-Ready UI Architecture for Yoonikon Suite",
   "type": "module",
   "bin": {
     "yds": "./bin/yds.js"

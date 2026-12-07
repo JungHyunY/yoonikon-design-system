@@ -1,12 +1,12 @@
-# YDS Unslop & Tactical HUD Craft Guidelines
+# YDS Unslop & Enterprise UI Craft Guidelines
 
-이 문서는 **Yoonikon Design System (YDS)**의 Tactical HUD UI 컴포넌트 개발 및 윤이콘 스위트 앱 적용 시, AI 생성 특유의 저품질 클리셰(Slop)나 과도한 SF 게임풍 장식을 배제하고 **글로벌 에어로스페이스/하이테크 수준의 정밀한 미션 크리티컬 완성도(Craft)**를 유지하기 위한 공식 가이드라인입니다.
+이 문서는 **Yoonikon Design System (YDS)**의 Enterprise UI UI 컴포넌트 개발 및 윤이콘 스위트 앱 적용 시, AI 생성 특유의 저품질 클리셰(Slop)나 과도한 SF 게임풍 장식을 배제하고 **글로벌 에어로스페이스/하이테크 수준의 정밀한 미션 크리티컬 완성도(Craft)**를 유지하기 위한 공식 가이드라인입니다.
 
 ---
 
 ## 1. YDS의 핵심 정체성 (Core Identity)
 
-YDS는 **Aerospace/Defense-grade Mission-Critical Tactical HUD**를 지향합니다.
+YDS는 **Aerospace/Defense-grade Enterprise Workspace**를 지향합니다.
 - **Ranger Green & Matte Titanium**: 
   - 기본 배경은 눈부심 없는 매트 티타늄 옵시디언(`yds.titanium.950` / `#0F1113`, `yds.titanium.900` / `#18181B`).
   - 브랜드 아이덴티티는 절제된 레인저 그린(`yds.rangerGreen.500` / `#6B7F42`)과 필드 샌드 골드(`yds.gold.500` / `#DDA15E`) 악센트로 표현합니다.
@@ -21,7 +21,7 @@ YDS는 **Aerospace/Defense-grade Mission-Critical Tactical HUD**를 지향합니
 | :--- | :--- | :--- |
 | **Glow / Bloom** | 컴포넌트 전체를 뒤덮는 사이버펑크풍 네온 초록 발광(`blur-md`, 과도한 `box-shadow`) | 절제된 1px 매트 경계선(`border-yds-titanium-800`) 및 활성 노드에 한정한 미세 다이오드 인디케이터 |
 | **Toyish Military** | 얼룩무늬 카모플라주, 녹슨 메탈 텍스처 등 조잡한 군용 그래픽 | 항공우주 계측 장비 느낌의 초정밀 단색 알루미늄/티타늄 매트 서피스 |
-| **Uncalibrated Emojis** | 상태창 및 터미널에 남발되는 이모지 (`👾`, `⚡`, `🛸`, `💥`) | 군용/항공 표준 기호(ISO/MIL-SPEC 약어) 및 Lucide Tactical 아이콘(14~16px) |
+| **Uncalibrated Emojis** | 상태창 및 터미널에 남발되는 이모지 (`👾`, `⚡`, `🛸`, `💥`) | 군용/항공 표준 기호(ISO/MIL-SPEC 약어) 및 Lucide Enterprise 아이콘(14~16px) |
 | **Over-Styling Text** | 본문 전체에 고정폭 폰트(Monospace)와 극단적 대문자 자간 적용 | 레이블/계측 수치에만 JetBrains Mono 사용, 본문 설명은 높은 가독성의 Pretendard/Inter 적용 |
 | **Random Animations** | 의미 없이 깜빡거리거나 레이더처럼 회전하는 장식 애니메이션 | 실제 텔레메트리 패킷 수신 시 단 1회 반응하는 정밀한 펄스 또는 솔리드 상태 표시 |
 | **Excessive Chrome** | 두꺼운 베젤, 입체 버튼, 3D 돌출 효과 | 얇고 가벼운 플랫 HUD 구조와 0.5px 미세 그리드 가이드라인 |

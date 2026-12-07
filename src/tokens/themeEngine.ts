@@ -39,10 +39,10 @@ export interface YDSThemeConfig {
 }
 
 export const YDS_THEMES: Record<string, YDSThemeConfig> = {
-  // 1. Core Tactical HUD (Standard Aerospace Ranger Green)
+  // 1. Core Ranger Green (Default Yoonikon Theme)
   ranger: {
     name: 'ranger',
-    label: 'Ranger Tactical HUD (기본)',
+    label: 'Ranger Green (기본)',
     variables: {
       '--yds-primary': '#6B7F42',
       '--yds-primary-hover': '#556832',

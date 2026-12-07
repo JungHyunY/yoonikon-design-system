@@ -4,23 +4,23 @@ import { useTheme } from '../../hooks/useTheme';
 export interface MascotProps {
   size?: number;
   className?: string;
-  variant?: 'tactical' | 'tactical-dark' | 'tactical-light' | 'friendly' | 'geometric' | 'everland';
+  variant?: 'default' | 'dark' | 'light' | 'friendly' | 'geometric' | 'everland';
 }
 
 export const YoonikonMascot: React.FC<MascotProps> = ({
   size = 48,
   className = '',
-  variant = 'tactical'
+  variant = 'default'
 }) => {
   const { theme } = useTheme();
 
-  let src = '/assets/yoonikon_tactical_logo_dark.svg';
-  if (variant === 'tactical') {
-    src = theme === 'light' ? '/assets/yoonikon_tactical_logo_light.svg' : '/assets/yoonikon_tactical_logo_dark.svg';
-  } else if (variant === 'tactical-light') {
-    src = '/assets/yoonikon_tactical_logo_light.svg';
-  } else if (variant === 'tactical-dark') {
-    src = '/assets/yoonikon_tactical_logo_dark.svg';
+  let src = '/assets/yoonikon_brand_logo_dark.svg';
+  if (variant === 'default') {
+    src = theme === 'light' ? '/assets/yoonikon_brand_logo_light.svg' : '/assets/yoonikon_brand_logo_dark.svg';
+  } else if (variant === 'light') {
+    src = '/assets/yoonikon_brand_logo_light.svg';
+  } else if (variant === 'dark') {
+    src = '/assets/yoonikon_brand_logo_dark.svg';
   } else if (variant === 'friendly') {
     src = '/assets/yoonikon_friendly_logo.svg';
   } else if (variant === 'geometric') {

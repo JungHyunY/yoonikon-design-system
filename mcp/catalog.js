@@ -58,7 +58,7 @@ export const YDS_CATALOG = {
       category: "Core UI",
       description: "YDS 레인저 그린 기반 전술 액션 버튼. 다이오드 점멸 인디케이터, 텔레메트리 도그택, 로딩 스피너 및 5종 변형 지원.",
       props: {
-        variant: { type: "'primary' | 'secondary' | 'outline' | 'ghost' | 'tactical' | 'danger'", default: "'tactical'" },
+        variant: { type: "'primary' | 'secondary' | 'outline' | 'ghost' | 'elevated' | 'danger'", default: "'elevated'" },
         size: { type: "'sm' | 'md' | 'lg'", default: "'md'" },
         showDiode: { type: "boolean", default: "false" },
         telemetryTag: { type: "string", default: "undefined" },
@@ -67,10 +67,10 @@ export const YDS_CATALOG = {
       }
     },
     Card: {
-      category: "Tactical HUD",
+      category: "Enterprise UI",
       description: "4각 모서리 조준선(Corner Reticles)과 상단 텔레메트리 도그택을 지원하는 미션 크리티컬 컨테이너 패널.",
       props: {
-        variant: { type: "'default' | 'tactical-hud' | 'glass' | 'bordered'", default: "'tactical-hud'" },
+        variant: { type: "'default' | 'elevated' | 'glass' | 'bordered'", default: "'elevated'" },
         showReticles: { type: "boolean", default: "true" },
         telemetryTag: { type: "string", default: "'SYSTEM_NODE'" },
         title: { type: "string", default: "undefined" },
@@ -87,7 +87,7 @@ export const YDS_CATALOG = {
       }
     },
     MetricGauge: {
-      category: "Tactical HUD",
+      category: "Enterprise UI",
       description: "서버 부하, CPU/메모리, 큐 대기열 등 실시간 수치를 16개 디스크리트 LED 세그먼트로 시각화하는 고정밀 미터 바.",
       props: {
         value: { type: "number", default: "0" },
@@ -95,7 +95,7 @@ export const YDS_CATALOG = {
         label: { type: "string", default: "'METRIC'" },
         unit: { type: "string", default: "'%'" },
         segments: { type: "number", default: "16" },
-        variant: { type: "'tactical' | 'minimal'", default: "'tactical'" }
+        variant: { type: "'elevated' | 'minimal'", default: "'elevated'" }
       }
     },
     SplitPane: {
@@ -151,7 +151,7 @@ export const YDS_CATALOG = {
       }
     },
     TerminalViewer: {
-      category: "Tactical HUD",
+      category: "Enterprise UI",
       description: "실시간 로그 스트리밍, 타임스탬프, 자동 스크롤 및 텔레메트리 태그를 지원하는 콘솔 뷰어.",
       props: {
         logs: { type: "string[]", default: "[]" },

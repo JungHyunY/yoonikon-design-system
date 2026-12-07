@@ -3,9 +3,9 @@ import { clsx } from 'clsx';
 import { twMerge } from 'tailwind-merge';
 
 export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
-  variant?: 'default' | 'glass' | 'interactive' | 'tactical';
+  variant?: 'default' | 'glass' | 'interactive' | 'elevated';
   glow?: 'none' | 'olive' | 'gold' | 'cyan' | 'violet';
-  tacticalBrackets?: boolean;
+  cornerBrackets?: boolean;
   hudTag?: string;
 }
 
@@ -13,7 +13,7 @@ export const Card: React.FC<CardProps> = ({
   className,
   variant = 'default',
   glow = 'none',
-  tacticalBrackets = false,
+  cornerBrackets = false,
   hudTag,
   children,
   ...props
@@ -28,7 +28,7 @@ export const Card: React.FC<CardProps> = ({
       'bg-white/75 dark:bg-[#141416]/75 backdrop-blur-xl border border-black/[0.08] dark:border-white/[0.09]',
     interactive:
       'bg-white/95 dark:bg-[#131315] border border-black/[0.08] dark:border-white/[0.08] hover:border-[#005b4b]/45 dark:hover:border-[#3da591]/45 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-[#005b4b]/[0.06] dark:hover:shadow-black/60 cursor-pointer group',
-    tactical:
+    elevated:
       'bg-gradient-to-b from-white to-[#faf8f5] dark:from-[#161618] dark:to-[#111113] border border-black/[0.09] dark:border-white/[0.09]'
   };
 
@@ -46,7 +46,7 @@ export const Card: React.FC<CardProps> = ({
       {...props}
     >
       {/* Ultra-fine 1px Architectural Viewfinder Hairlines (Leica / Linear Precision) */}
-      {(tacticalBrackets || variant === 'tactical') && (
+      {(cornerBrackets || variant === 'elevated') && (
         <>
           <span className="pointer-events-none absolute top-2.5 left-2.5 w-2.5 h-2.5 border-t border-l border-[#005b4b]/45 dark:border-[#3da591]/50 rounded-tl-[2px]" />
           <span className="pointer-events-none absolute top-2.5 right-2.5 w-2.5 h-2.5 border-t border-r border-[#005b4b]/45 dark:border-[#3da591]/50 rounded-tr-[2px]" />

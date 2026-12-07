@@ -167,14 +167,14 @@ export const App: React.FC = () => {
   const [commandQuery, setCommandQuery] = useState('');
 
   // Interactive Hero Studio states
-  const [studioSurface, setStudioSurface] = useState<'default' | 'glass' | 'tactical'>('glass');
+  const [studioSurface, setStudioSurface] = useState<'default' | 'glass' | 'elevated'>('glass');
   const [studioGlow, setStudioGlow] = useState<'none' | 'olive' | 'gold'>('olive');
   const [studioHairline, setStudioHairline] = useState(true);
   const [studioLiveToggle, setStudioLiveToggle] = useState(true);
   const [studioGaugeVal, setStudioGaugeVal] = useState(88);
 
   // Interactive Component Playground states
-  const [playVariant, setPlayVariant] = useState<'primary' | 'secondary' | 'outline' | 'ghost' | 'tactical'>('primary');
+  const [playVariant, setPlayVariant] = useState<'primary' | 'secondary' | 'outline' | 'ghost' | 'dark'>('primary');
   const [playSize, setPlaySize] = useState<'sm' | 'md' | 'lg'>('md');
   const [playLoading, setPlayLoading] = useState(false);
 
@@ -511,7 +511,7 @@ export const App: React.FC = () => {
                 <Card
                   variant={studioSurface}
                   glow={studioGlow}
-                  tacticalBrackets={studioHairline}
+                  cornerBrackets={studioHairline}
                   hudTag="LIVE STUDIO · YDS 2.5"
                   className="p-6 sm:p-7 space-y-5"
                 >
@@ -541,7 +541,7 @@ export const App: React.FC = () => {
                         Surface Material
                       </span>
                       <div className="grid grid-cols-3 gap-1 p-1 rounded-xl bg-black/[0.04] dark:bg-white/[0.04] border border-black/[0.06] dark:border-white/[0.06]">
-                        {(['default', 'glass', 'tactical'] as const).map((surf) => (
+                        {(['default', 'glass', 'elevated'] as const).map((surf) => (
                           <button
                             key={surf}
                             onClick={() => setStudioSurface(surf)}
@@ -736,7 +736,7 @@ export const App: React.FC = () => {
               </Card>
 
               {/* Right 7 Cols: Yoonikon 8-Service Ecosystem Matrix */}
-              <Card variant="default" tacticalBrackets hudTag="SUITE TOPOLOGY" className="lg:col-span-7 space-y-5">
+              <Card variant="default" cornerBrackets hudTag="SUITE TOPOLOGY" className="lg:col-span-7 space-y-5">
                 <div className="flex items-center justify-between">
                   <div>
                     <Badge variant="clean" pulse>
@@ -1032,7 +1032,7 @@ export const App: React.FC = () => {
             </div>
 
             {/* Interactive Type Specimen Studio */}
-            <Card variant="glass" tacticalBrackets hudTag="INTERACTIVE TYPE LAB" className="space-y-6">
+            <Card variant="glass" cornerBrackets hudTag="INTERACTIVE TYPE LAB" className="space-y-6">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
                 <div className="lg:col-span-5 space-y-4">
                   <Input
@@ -1147,7 +1147,7 @@ export const App: React.FC = () => {
             </div>
 
             {/* Live Code & Prop Playground */}
-            <Card variant="tactical" tacticalBrackets hudTag="PROP PLAYGROUND" className="space-y-6">
+            <Card variant="elevated" cornerBrackets hudTag="PROP PLAYGROUND" className="space-y-6">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
                 {/* Left Controls */}
                 <div className="lg:col-span-5 space-y-4">
@@ -1159,7 +1159,7 @@ export const App: React.FC = () => {
                       Variant
                     </span>
                     <div className="flex flex-wrap gap-1.5">
-                      {(['primary', 'secondary', 'outline', 'ghost', 'tactical'] as const).map((v) => (
+                      {(['primary', 'secondary', 'outline', 'ghost', 'dark'] as const).map((v) => (
                         <button
                           key={v}
                           onClick={() => setPlayVariant(v)}
@@ -1249,7 +1249,7 @@ export const App: React.FC = () => {
                   <Button variant="primary">Primary Pine Teal</Button>
                   <Button variant="secondary">Champagne Gold</Button>
                   <Button variant="outline">Architectural Outline</Button>
-                  <Button variant="tactical">OBS_COMMAND</Button>
+                  <Button variant="dark">OBS_COMMAND</Button>
                   <Button variant="ghost">Subtle Ghost</Button>
                   <Button variant="danger" size="sm">
                     Revoke Key
@@ -1374,7 +1374,7 @@ export const App: React.FC = () => {
               </Card>
 
               {/* 06. Astryx-Inspired: Cascade-Driven Theming Studio */}
-              <Card className="lg:col-span-2 space-y-5 border-2 border-[#6B7F42]/40" tacticalBrackets hudTag="THEME_ENGINE_2.1">
+              <Card className="lg:col-span-2 space-y-5 border-2 border-[#6B7F42]/40" cornerBrackets hudTag="THEME_ENGINE_2.1">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <h3 className="text-base font-extrabold text-[#F4F4F5]">06. Cascade Theme Engine (`defineTheme`)</h3>
@@ -1409,10 +1409,10 @@ export const App: React.FC = () => {
               </Card>
 
               {/* 07. Astryx-Inspired: SplitPane */}
-              <Card className="lg:col-span-2 space-y-4" tacticalBrackets hudTag="LAYOUT_PRIMITIVE">
+              <Card className="lg:col-span-2 space-y-4" cornerBrackets hudTag="LAYOUT_PRIMITIVE">
                 <div className="flex items-center justify-between">
                   <div>
-                    <h3 className="text-base font-extrabold text-[#F4F4F5]">07. Tactical Splitter (`SplitPane`)</h3>
+                    <h3 className="text-base font-extrabold text-[#F4F4F5]">07. Workspace Splitter (`SplitPane`)</h3>
                     <p className="text-xs text-[#A1A1AA]">
                       다중 관제 터미널 및 대시보드 화면 분할을 위한 리사이저블 분할 패널 (마우스/터치 드래그 지원)
                     </p>
@@ -1441,7 +1441,7 @@ export const App: React.FC = () => {
               </Card>
 
               {/* 08. Astryx-Inspired: DataTable */}
-              <Card className="lg:col-span-2 space-y-4" tacticalBrackets hudTag="DATA_DISPLAY">
+              <Card className="lg:col-span-2 space-y-4" cornerBrackets hudTag="DATA_DISPLAY">
                 <div className="flex items-center justify-between">
                   <div>
                     <h3 className="text-base font-extrabold text-[#F4F4F5]">08. Telemetry Matrix (`DataTable`)</h3>
@@ -1472,7 +1472,7 @@ export const App: React.FC = () => {
               </Card>
 
               {/* 09. Astryx-Inspired: Timeline & Drawer & Skeleton */}
-              <Card className="space-y-4" tacticalBrackets hudTag="TIMELINE_AUDIT">
+              <Card className="space-y-4" cornerBrackets hudTag="TIMELINE_AUDIT">
                 <div className="flex items-center justify-between">
                   <div>
                     <h3 className="text-base font-extrabold text-[#F4F4F5]">09. Incident Timeline (`Timeline`)</h3>
@@ -1490,10 +1490,10 @@ export const App: React.FC = () => {
                 />
               </Card>
 
-              <Card className="space-y-4" tacticalBrackets hudTag="FEEDBACK_OVERLAYS">
+              <Card className="space-y-4" cornerBrackets hudTag="FEEDBACK_OVERLAYS">
                 <div className="flex items-center justify-between">
                   <div>
-                    <h3 className="text-base font-extrabold text-[#F4F4F5]">10. Tactical Overlays (`Drawer` & `Skeleton`)</h3>
+                    <h3 className="text-base font-extrabold text-[#F4F4F5]">10. Workspace Overlays (`Drawer` & `Skeleton`)</h3>
                     <p className="text-xs text-[#A1A1AA]">레이더 스캔 로더 및 슬라이드오버 패널</p>
                   </div>
                   <Badge variant="ranger">Drawer & Skeleton</Badge>
@@ -1501,7 +1501,7 @@ export const App: React.FC = () => {
 
                 <div className="space-y-3 pt-2">
                   <Button
-                    variant="tactical"
+                    variant="dark"
                     telemetryTag="DRAWER_TRIGGER"
                     showDiode={true}
                     onClick={() => setIsDrawerOpen(true)}
@@ -1510,7 +1510,7 @@ export const App: React.FC = () => {
                   </Button>
 
                   <div className="pt-2 space-y-2">
-                    <span className="text-[11px] font-mono text-[#A1A1AA] block">TACTICAL SCAN SKELETON PREVIEW:</span>
+                    <span className="text-[11px] font-mono text-[#A1A1AA] block">SCAN SKELETON PREVIEW:</span>
                     <Skeleton variant="gauge" height={36} telemetryTag="RADAR_SCAN" />
                     <Skeleton variant="line" height={16} />
                   </div>
@@ -1527,7 +1527,7 @@ export const App: React.FC = () => {
                       <span className="text-[#8A9A5B] font-bold">[SYSTEM STATUS]</span>
                       <p className="mt-1 text-[#A1A1AA]">원격 진단 노드가 정상 활성화되었습니다. 슬라이드오버 서피스에 YDS 코너 레티클과 텔레메트리 태그가 적용되었습니다.</p>
                     </div>
-                    <Button variant="tactical" size="sm" onClick={() => setIsDrawerOpen(false)}>
+                    <Button variant="dark" size="sm" onClick={() => setIsDrawerOpen(false)}>
                       닫기 (Esc)
                     </Button>
                   </div>
@@ -1558,7 +1558,7 @@ export const App: React.FC = () => {
               {/* Pattern 1: Conversational AI RAG Assistant Card */}
               <Card
                 variant="glass"
-                tacticalBrackets
+                cornerBrackets
                 hudTag="PATTERN 01 · AI COPILOT"
                 className="lg:col-span-7 space-y-5"
               >

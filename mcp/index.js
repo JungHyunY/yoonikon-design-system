@@ -9,13 +9,13 @@ import { YDS_CATALOG } from "./catalog.js";
 const TOOLS = [
   {
     name: "yds_get_components",
-    description: "YDS에 등록된 모든 UI 컴포넌트 목록과 카테고리(Core UI, Tactical HUD, Layout, Data Display, Feedback)를 조회합니다.",
+    description: "YDS에 등록된 모든 UI 컴포넌트 목록과 카테고리(Core UI, Enterprise UI, Layout, Data Display, Feedback)를 조회합니다.",
     inputSchema: {
       type: "object",
       properties: {
         category: {
           type: "string",
-          description: "필터링할 카테고리 ('All', 'Core UI', 'Tactical HUD', 'Layout Primitives', 'Data Display', 'Feedback & Overlays')",
+          description: "필터링할 카테고리 ('All', 'Core UI', 'Enterprise UI', 'Layout Primitives', 'Data Display', 'Feedback & Overlays')",
           default: "All"
         }
       }
@@ -51,13 +51,13 @@ const TOOLS = [
   },
   {
     name: "yds_generate_template",
-    description: "윤이콘 스위트(Hub, Sentinel, SyncLink, RAG)에 즉시 적용 가능한 표준 택티컬 화면 레이아웃 템플릿 JSX 코드를 생성합니다.",
+    description: "윤이콘 스위트(Hub, Sentinel, SyncLink, RAG)에 즉시 적용 가능한 표준 엔터프라이즈 화면 레이아웃 템플릿 JSX 코드를 생성합니다.",
     inputSchema: {
       type: "object",
       properties: {
         templateType: {
           type: "string",
-          enum: ["ops_dashboard", "telemetry_split_monitor", "incident_timeline", "tactical_drawer_config"],
+          enum: ["ops_dashboard", "telemetry_split_monitor", "incident_timeline", "drawer_config"],
           description: "생성할 템플릿 종류"
         },
         title: {
@@ -70,7 +70,7 @@ const TOOLS = [
   },
   {
     name: "yds_validate_markup",
-    description: "작성된 JSX/HTML 코드가 YDS 택티컬 규격(9-Pass Unslop, 코너 레티클, 다이오드, 레인저 그린 조화)에 부합하는지 검증합니다.",
+    description: "작성된 JSX/HTML 코드가 YDS 엔터프라이즈 규격(9-Pass Unslop, 코너 레티클, 다이오드, 레인저 그린 조화)에 부합하는지 검증합니다.",
     inputSchema: {
       type: "object",
       properties: {
@@ -148,7 +148,7 @@ export default function TelemetrySplitMonitor() {
           <Badge variant="ranger" showDiode={true}>SYS_ACTIVE</Badge>
           <h1 className="text-lg font-black tracking-wide font-mono">${title}</h1>
         </div>
-        <Button variant="tactical" telemetryTag="SYNC" size="sm">TELEMETRY_REFRESH</Button>
+        <Button variant="dark" telemetryTag="SYNC" size="sm">TELEMETRY_REFRESH</Button>
       </header>
 
       <div className="flex-1 min-h-0">
@@ -156,15 +156,15 @@ export default function TelemetrySplitMonitor() {
           direction="horizontal"
           initialRatio={0.5}
           leftPane={
-            <Card variant="tactical-hud" showReticles={true} telemetryTag="METRICS" title="하드웨어 원격 지표">
+            <Card variant="elevated" showReticles={true} telemetryTag="METRICS" title="하드웨어 원격 지표">
               <div className="space-y-4 pt-2">
-                <MetricGauge value={load} max={100} label="CORE CLUSTER LOAD" unit="%" segments={16} variant="tactical" />
-                <MetricGauge value={42} max={100} label="MEMORY CONSUMPTION" unit="%" segments={16} variant="tactical" />
+                <MetricGauge value={load} max={100} label="CORE CLUSTER LOAD" unit="%" segments={16} variant="dark" />
+                <MetricGauge value={42} max={100} label="MEMORY CONSUMPTION" unit="%" segments={16} variant="dark" />
               </div>
             </Card>
           }
           rightPane={
-            <Card variant="tactical-hud" showReticles={true} telemetryTag="TERMINAL" title="실시간 로그 스트림">
+            <Card variant="elevated" showReticles={true} telemetryTag="TERMINAL" title="실시간 로그 스트림">
               <TerminalViewer title="AIOPS_DAEMON_STREAM" maxLines={50} className="h-64" />
             </Card>
           }
@@ -184,7 +184,7 @@ import { Card, Button, Badge } from '@yoonikon/design-system';
 
 export default function OpsDashboard() {
   return (
-    <Card variant="tactical-hud" showReticles={true} telemetryTag="NODE_01" title="${title}">
+    <Card variant="elevated" showReticles={true} telemetryTag="NODE_01" title="${title}">
       <p className="text-sm text-zinc-400">YDS 에이전트 템플릿이 정상 로드되었습니다.</p>
     </Card>
   );
