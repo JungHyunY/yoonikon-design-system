@@ -1,4 +1,9 @@
+import fs from "fs";
+import path from "path";
+import { fileURLToPath } from "url";
 import { YDS_CATALOG } from "./catalog.js";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 /**
  * Yoonikon Design System (YDS) Model Context Protocol (MCP) Server 2.0
@@ -80,6 +85,14 @@ const TOOLS = [
         }
       },
       required: ["codeSnippet"]
+    }
+  },
+  {
+    name: "yds_get_design_md",
+    description: "YDS 공식 DESIGN.md(토큰, 타이포, 모바일 규격, Unslop 규칙 단일 진실 원천) 전문을 반환합니다.",
+    inputSchema: {
+      type: "object",
+      properties: {}
     }
   }
 ];
@@ -212,6 +225,17 @@ export default function OpsDashboard() {
         score: Math.max(0, 100 - warnings.length * 25 - suggestions.length * 10),
         warnings,
         suggestions
+      };
+    }
+
+    case "yds_get_design_md": {
+      const designPath = path.resolve(__dirname, "..", "DESIGN.md");
+      if (!fs.existsSync(designPath)) {
+        return { error: "DESIGN.md 파일을 찾을 수 없습니다." };
+      }
+      return {
+        file: "DESIGN.md",
+        content: fs.readFileSync(designPath, "utf-8")
       };
     }
 

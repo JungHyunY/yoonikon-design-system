@@ -95,21 +95,28 @@ function handleSwizzle(compName) {
 
 function handleAgentInit() {
   const cwd = process.cwd();
-  console.log(`🤖 AI 에이전트 규칙 주입 중... (Target: ${cwd})`);
+  console.log(`🤖 AI 에이전트 규칙 및 DESIGN.md 주입 중... (Target: ${cwd})`);
+
+  // 0. DESIGN.md (SSOT)
+  const designSrc = path.join(ROOT_DIR, 'DESIGN.md');
+  if (fs.existsSync(designSrc)) {
+    fs.copyFileSync(designSrc, path.join(cwd, 'DESIGN.md'));
+    console.log(`   ✔ DESIGN.md 생성 완료`);
+  }
 
   // 1. .cursor/rules/yds.mdc
   const cursorDir = path.join(cwd, '.cursor', 'rules');
   fs.mkdirSync(cursorDir, { recursive: true });
   const cursorRule = `---
-description: Yoonikon Design System (YDS) UI Component & Enterprise UI Rules
+description: Yoonikon Design System (YDS) UI Component & Core Rules
 globs: **/*.{tsx,jsx,ts,js,html}
 ---
-# YDS Enterprise UI Engineering Rules
-1. ALWAYS import UI components from '@yoonikon/design-system' (Card, Button, MetricGauge, SplitPane, DataTable, Timeline, Drawer, Badge).
-2. NEVER use raw <div> wrappers for structured content. Use <Card variant="elevated" telemetryTag="...">.
-3. Primary brand color is Ranger Green (#6B7F42) and base background is Matte Obsidian (#0F1113).
-4. Strictly follow the 9-Pass Unslop standard: No cyber-purple gradients, no neon glow emojis.
-5. All numeric telemetry metrics and logs MUST use font-mono tabular-nums.
+# YDS Core UI Engineering Rules
+0. ALWAYS read and follow @DESIGN.md in the project root as the visual Single Source of Truth.
+1. ALWAYS import UI components from '@yoonikon/design-system' in React apps (Card, Button, MetricGauge, SplitPane, DataTable, Timeline, Drawer, Modal, Badge).
+2. Primary brand color is Pine Teal (#005B4B), Warm Ivory Light (#F6F1EB), Deep Obsidian Dark (#100F0E), Warm Gold accent (#FFEDCB / #C58F2C).
+3. Strictly follow Unslop standards: No purple/rainbow gradients, no neon glow, no decorative emojis, no unprompted Tactical/HUD jargon.
+4. All numeric metrics, currency, and logs MUST use font-mono tabular-nums.
 `;
   fs.writeFileSync(path.join(cursorDir, 'yds.mdc'), cursorRule, 'utf-8');
   console.log(`   ✔ .cursor/rules/yds.mdc 생성 완료`);
@@ -117,10 +124,10 @@ globs: **/*.{tsx,jsx,ts,js,html}
   // 2. .gemini/GEMINI.md
   const geminiDir = path.join(cwd, '.gemini');
   fs.mkdirSync(geminiDir, { recursive: true });
-  const geminiRule = `# Yoonikon Design System (YDS) Rules for Gemini Agent
-- Always prioritize YDS components (<Card>, <Button>, <SplitPane>, <DataTable>, <Timeline>, <MetricGauge>).
-- Apply telemetryTag to critical components for AIOps monitoring identity.
-- Use Ranger Green (#6B7F42) and Matte Obsidian (#0F1113).
+  const geminiRule = `# Yoonikon Design System (YDS) Rules for AI Agents
+- Read and follow \`DESIGN.md\` in the project root as the visual SSOT.
+- Prioritize YDS components (<Card>, <Button>, <Modal>, <SplitPane>, <DataTable>, <Timeline>, <MetricGauge>) or the CSS custom property fallback in \`DESIGN.md\` for standalone HTML apps.
+- Palette: Pine Teal (#005B4B), Warm Ivory (#F6F1EB), Deep Obsidian (#100F0E), Warm Gold (#FFEDCB).
 `;
   fs.writeFileSync(path.join(geminiDir, 'GEMINI.md'), geminiRule, 'utf-8');
   console.log(`   ✔ .gemini/GEMINI.md 생성 완료`);
@@ -131,7 +138,7 @@ globs: **/*.{tsx,jsx,ts,js,html}
   fs.writeFileSync(path.join(claudeDir, 'CLAUDE.md'), geminiRule, 'utf-8');
   console.log(`   ✔ .claude/CLAUDE.md 생성 완료`);
 
-  console.log(`\n🎉 모든 AI 코딩 에이전트(Cursor, Gemini, Claude)에 YDS 규칙 주입이 완료되었습니다!`);
+  console.log(`\n🎉 모든 AI 코딩 에이전트(Cursor, Gemini, Claude)에 DESIGN.md 및 YDS 규칙 주입이 완료되었습니다!`);
 }
 
 function handleInit() {
