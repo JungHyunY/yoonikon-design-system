@@ -42,14 +42,14 @@ const TOOLS = [
   },
   {
     name: "yds_get_tokens",
-    description: "YDS 공식 디자인 토큰(레인저 그린, 매트 옵시디언, 샌드 골드, 타이포그래피, 코너 레티클 규격, 다이오드 규격)을 반환합니다.",
+    description: "YDS 공식 디자인 토큰(Pine Teal #005B4B, Warm Ivory #F6F1EB, Deep Obsidian #100F0E, Warm Gold #FFEDCB, 타이포그래피)을 반환합니다.",
     inputSchema: {
       type: "object",
       properties: {
         theme: {
           type: "string",
-          description: "조회할 테마 ('ranger' | 'stealth' | 'amberAlert' | 'cyberField')",
-          default: "ranger"
+          description: "조회할 테마 ('light' | 'dark')",
+          default: "light"
         }
       }
     }
@@ -75,7 +75,7 @@ const TOOLS = [
   },
   {
     name: "yds_validate_markup",
-    description: "작성된 JSX/HTML 코드가 YDS 엔터프라이즈 규격(9-Pass Unslop, 코너 레티클, 다이오드, 레인저 그린 조화)에 부합하는지 검증합니다.",
+    description: "작성된 JSX/HTML 코드가 YDS 코어 규격(Unslop, Pine Teal 팔레트, 금지 용어 배제, 컴포넌트 우선)에 부합하는지 검증합니다.",
     inputSchema: {
       type: "object",
       properties: {
@@ -130,16 +130,11 @@ export async function handleToolCall(name, args) {
 
     case "yds_get_tokens": {
       return {
-        theme: args.theme || "ranger",
+        theme: args.theme || "light",
         brandName: YDS_CATALOG.brandName,
         palette: YDS_CATALOG.tokens.palette,
         colors: YDS_CATALOG.tokens.colors,
-        typography: YDS_CATALOG.tokens.typography,
-        signatures: {
-          reticle: "border-2 border-yds-ranger-500/40 (모서리 조준선)",
-          telemetryTag: "font-mono text-[9px] uppercase tracking-wider px-1.5 py-0.5 rounded",
-          diode: "w-2 h-2 rounded-full animate-pulse (상태 LED)"
-        }
+        typography: YDS_CATALOG.tokens.typography
       };
     }
 
@@ -210,14 +205,14 @@ export default function OpsDashboard() {
       const warnings = [];
       const suggestions = [];
 
-      if (code.includes("<div") && !code.includes("Card") && !code.includes("SplitPane")) {
-        warnings.push("날 <div> 태그가 남발되었습니다. YDS의 <Card> 또는 <SplitPane> 컴포넌트로 구조화하세요.");
+      if (code.includes("bg-purple") || code.includes("bg-pink") || code.includes("from-purple")) {
+        warnings.push("Unslop 규격 위반: 보라/핑크 그라디언트 대신 Pine Teal(#005B4B), Warm Ivory(#F6F1EB), Deep Obsidian(#100F0E)을 사용하세요.");
       }
-      if (!code.includes("telemetryTag") && code.includes("Card")) {
-        suggestions.push("<Card> 컴포넌트에 telemetryTag=\"[ID]\"를 부여하면 전술적 가독성이 향상됩니다.");
+      if (/\b(tactical|hud-brackets|telemetry)\b/i.test(code)) {
+        warnings.push("금지 용어 감지: Tactical / HUD / TELEMETRY 문구 대신 명확한 기능 레이블과 .yds-brackets를 사용하세요.");
       }
-      if (code.includes("bg-purple") || code.includes("bg-pink")) {
-        warnings.push("9-Pass 규격 위반: 사이버펑크 퍼플/핑크 계열을 지양하고 YDS 레인저 그린(#6B7F42) 또는 옵시디언(#0F1113)을 사용하세요.");
+      if (/<(input|select|button)\b/i.test(code) && !code.includes("@yoonikon/design-system")) {
+        suggestions.push("React 환경이라면 @yoonikon/design-system의 Button/Input/Select 컴포넌트를 우선 사용하세요.");
       }
 
       return {
@@ -244,7 +239,55 @@ export default function OpsDashboard() {
   }
 }
 
-// Standalone node execution
-if (process.argv[1]?.endsWith("index.js")) {
-  console.log("YDS Agent-Ready MCP Server 2.0 Loaded. Available tools:", TOOLS.map(t => t.name).join(", "));
+// Standard JSON-RPC 2.0 over Stdio MCP Server
+function sendResponse(id, error, result) {
+  const res = { jsonrpc: "2.0", id };
+  if (error) res.error = error;
+  else res.result = result;
+  process.stdout.write(JSON.stringify(res) + "\n");
+}
+
+async function handleRpc(req) {
+  const { id, method, params } = req;
+  if (method === "initialize") {
+    sendResponse(id, null, {
+      protocolVersion: "2024-11-05",
+      capabilities: { tools: {} },
+      serverInfo: { name: "yds-mcp-server", version: "2.1.0" }
+    });
+  } else if (method === "notifications/initialized") {
+    return;
+  } else if (method === "tools/list") {
+    sendResponse(id, null, { tools: TOOLS });
+  } else if (method === "tools/call") {
+    const { name, arguments: args = {} } = params || {};
+    try {
+      const result = await handleToolCall(name, args);
+      sendResponse(id, null, {
+        content: [{ type: "text", text: JSON.stringify(result, null, 2) }]
+      });
+    } catch (err) {
+      sendResponse(id, { code: -32603, message: err.message }, null);
+    }
+  } else if (id !== undefined) {
+    sendResponse(id, { code: -32601, message: "Method not found" }, null);
+  }
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  let buffer = "";
+  process.stdin.setEncoding("utf-8");
+  process.stdin.on("data", (chunk) => {
+    buffer += chunk;
+    const lines = buffer.split("\n");
+    buffer = lines.pop() || "";
+    for (const line of lines) {
+      if (!line.trim()) continue;
+      try {
+        handleRpc(JSON.parse(line));
+      } catch {
+        sendResponse(null, { code: -32700, message: "Parse error" }, null);
+      }
+    }
+  });
 }

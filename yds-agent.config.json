@@ -2,40 +2,46 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "name": "@yoonikon/design-system",
   "version": "2.1.0",
+  "designSpec": "DESIGN.md",
   "agentDirectives": {
     "role": "Core Workspace Frontend Engineer",
     "framework": "React 19, TypeScript 5, Tailwind CSS v3",
     "palette": {
-      "primary": "#6B7F42",
-      "base": "#0F1113",
-      "surface": "#18181B",
-      "accent": "#DDA15E",
-      "border": "#27272A"
+      "primary": "#005B4B",
+      "primaryDark": "#3DA591",
+      "canvasLight": "#F6F1EB",
+      "surfaceLight": "#FFFFFF",
+      "borderLight": "#D9D4CC",
+      "canvasDark": "#100F0E",
+      "surfaceDark": "#1F1D1B",
+      "borderDark": "#373431",
+      "accentGold": "#FFEDCB"
     },
     "coreRules": [
-      "1. NEVER use raw <div> wrappers for structured content. ALWAYS use <Card>, <SplitPane>, or <Drawer>.",
-      "2. ALWAYS assign a telemetryTag='[TAG]' to Cards, Buttons, and Tables for core AIOps context.",
-      "3. NEVER use cyber-purple, neon-pink, or generic rounded-3xl pastel containers.",
-      "4. ALWAYS use JetBrains Mono or tabular-nums for numeric telemetry metrics, logs, and codes.",
-      "5. ALWAYS leverage <MetricGauge> for percentage, load, or queue metrics instead of default HTML progress bars.",
-      "6. ALWAYS preserve corner reticles on mission cards to maintain the military-grade aerospace HUD aesthetic."
+      "1. ALWAYS read DESIGN.md in the project root as the visual Single Source of Truth.",
+      "2. Prefer @yoonikon/design-system components in React apps, or the :root CSS variables in DESIGN.md for standalone HTML apps.",
+      "3. NEVER use purple/rainbow gradients, neon outer glows, decorative emojis, or unprompted Tactical/HUD/TELEMETRY jargon.",
+      "4. ALWAYS use font-mono tabular-nums for numeric metrics, currency, dates, and IDs.",
+      "5. Modals MUST use mobile bottom-sheet layout on <640px (items-end sm:items-center, rounded-t-2xl sm:rounded-2xl, max-h-[92dvh]).",
+      "6. Maintain strict 4/8/12/16/24px spacing rhythm and 1px hairline borders."
     ],
     "components": [
       "Button",
       "Badge",
       "Card",
-      "MetricGauge",
-      "SplitPane",
-      "DataTable",
-      "Timeline",
-      "Drawer",
-      "Skeleton",
-      "TerminalViewer",
-      "Modal",
       "Input",
       "Select",
       "Switch",
-      "Tooltip"
+      "Tooltip",
+      "Modal",
+      "Drawer",
+      "SplitPane",
+      "DataTable",
+      "Timeline",
+      "MetricGauge",
+      "TerminalViewer",
+      "Skeleton",
+      "ThemeToggle"
     ]
   }
 }
