@@ -13,7 +13,9 @@
   "scripts": {
     "dev": "vite --port 5100 --host",
     "build": "tsc && vite build",
-    "preview": "vite preview --port 5100"
+    "preview": "vite preview --port 5100",
+    "check:drift": "node scripts/check-drift.mjs",
+    "lint:ui": "node scripts/lint-ui.mjs src"
   },
   "dependencies": {
     "clsx": "^2.1.1",

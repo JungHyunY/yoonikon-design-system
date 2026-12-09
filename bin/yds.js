@@ -3,6 +3,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { spawnSync } from 'child_process';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -29,6 +30,12 @@ switch (command) {
   case 'mcp':
     handleMcp();
     break;
+  case 'lint':
+    handleLint(args[1] || '.');
+    break;
+  case 'check-drift':
+    handleCheckDrift();
+    break;
   case 'help':
   default:
     printHelp();
@@ -45,6 +52,8 @@ function printHelp() {
   yds agent-init      Cursor, Claude, Gemini용 AI 에이전트 전용 행동 지침 규칙 자동 주입
   yds list            사용 및 Swizzle 가능한 YDS 전체 컴포넌트 목록 출력
   yds mcp             AI 어시스턴트용 YDS MCP 서버 기동
+  yds lint [path]     대상 경로의 UI 코드를 YDS Unslop/규격 린터로 검증
+  yds check-drift     YDS 토큰·카탈로그·DESIGN.md 정합성(Zero-Drift) 검증
   yds help            도움말 출력
 `);
 }
@@ -164,4 +173,16 @@ function handleMcp() {
   console.log(`🛰️ YDS Model Context Protocol (MCP) 서버를 기동합니다...`);
   console.log(`   경로: ${mcpScript}`);
   import(mcpScript);
+}
+
+function handleLint(target) {
+  const lintScript = path.join(ROOT_DIR, 'scripts', 'lint-ui.mjs');
+  const res = spawnSync(process.execPath, [lintScript, target], { stdio: 'inherit' });
+  process.exit(res.status ?? 1);
+}
+
+function handleCheckDrift() {
+  const driftScript = path.join(ROOT_DIR, 'scripts', 'check-drift.mjs');
+  const res = spawnSync(process.execPath, [driftScript], { stdio: 'inherit' });
+  process.exit(res.status ?? 1);
 }
