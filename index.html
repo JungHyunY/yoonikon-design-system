@@ -18,6 +18,7 @@
     <meta name="theme-color" content="#005B4B" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#100F0E" media="(prefers-color-scheme: dark)" />
     <link rel="canonical" href="https://junghyuny.github.io/yoonikon-design-system/" />
+    <link rel="alternate" type="text/plain" title="LLMs.txt AI Reference" href="/llms.txt" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
@@ -40,19 +41,52 @@
     />
     <meta name="twitter:image" content="https://junghyuny.github.io/yoonikon-design-system/assets/yoonikon_friendly_logo.jpg" />
 
-    <!-- Structured Data (JSON-LD) -->
+    <!-- Structured Data (JSON-LD: SoftwareApplication + FAQPage for SEO / AEO / GEO) -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
-        "name": "Yoonikon Design System (YDS)",
-        "applicationCategory": "DeveloperApplication",
-        "operatingSystem": "Web",
-        "softwareVersion": "2.1.0",
-        "description": "Warm Ivory & Deep Obsidian 기반의 개인 코어 React UI 컴포넌트 및 AI-Ready 디자인 시스템.",
-        "url": "https://junghyuny.github.io/yoonikon-design-system/",
-        "codeRepository": "https://github.com/JungHyunY/yoonikon-design-system",
-        "license": "https://opensource.org/licenses/MIT"
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            "name": "Yoonikon Design System (YDS)",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "Web",
+            "softwareVersion": "2.1.0",
+            "description": "Warm Ivory & Deep Obsidian 기반의 개인 코어 React UI 컴포넌트 및 AI-Ready 디자인 시스템.",
+            "url": "https://junghyuny.github.io/yoonikon-design-system/",
+            "codeRepository": "https://github.com/JungHyunY/yoonikon-design-system",
+            "license": "https://opensource.org/licenses/MIT"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What is Yoonikon Design System (YDS)?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "YDS v2.1 is a React 19 and Tailwind CSS core design system using Pine Teal (#005B4B), Warm Ivory (#F6F1EB), and Deep Obsidian (#100F0E) tokens, paired with DESIGN.md, Zero-Drift Gate, UI Linter CLI, and a JSON-RPC 2.0 MCP server."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do AI coding agents use YDS?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Run 'npx yds agent-init' to inject DESIGN.md and rules for Cursor, Gemini, and Claude, or connect to the stdio MCP server via 'npx yds mcp' and verify output with 'npx yds lint'."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does YDS support mobile-first layouts and standalone HTML apps?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. YDS modals automatically switch to mobile bottom-sheets under 640px, SplitPane stacks vertically under 768px, and DESIGN.md includes a :root CSS variable fallback for no-build single-file HTML apps."
+                }
+              }
+            ]
+          }
+        ]
       }
     </script>
 

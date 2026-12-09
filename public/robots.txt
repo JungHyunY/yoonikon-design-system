@@ -1,4 +1,25 @@
 User-agent: *
 Allow: /
 
+# Explicitly allow AI Answer & Search Crawlers (AEO / GEO)
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# Machine-readable AI index
+# LLMs: https://junghyuny.github.io/yoonikon-design-system/llms.txt
 Sitemap: https://junghyuny.github.io/yoonikon-design-system/sitemap.xml

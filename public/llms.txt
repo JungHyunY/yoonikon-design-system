@@ -1,0 +1,16 @@
+# Yoonikon Design System (YDS)
+
+> YDS v2.1 is a personal core React 19 + Tailwind CSS design system with a Warm Ivory Light / Deep Obsidian Dark visual language, Pine Teal (`#005B4B`) primary accent, mobile-first bottom-sheet modals, `DESIGN.md` SSOT, Zero-Drift Gate, UI Linter CLI, and a JSON-RPC 2.0 MCP server.
+
+## Quick Facts
+- **Package**: `@yoonikon/design-system` (`v2.1.0`, MIT License)
+- **Repository**: https://github.com/JungHyunY/yoonikon-design-system
+- **Primary Tokens**: Pine Teal `#005B4B` (Dark `#3DA591`), Warm Ivory `#F6F1EB`, Deep Obsidian `#100F0E`, Warm Stone `#1F1D1B`, Warm Gold `#FFEDCB`
+- **Components (16)**: `Button`, `Badge`, `Card`, `Input`, `Select`, `Switch`, `Tooltip`, `Modal`, `Drawer`, `SplitPane`, `DataTable`, `Timeline`, `MetricGauge`, `TerminalViewer`, `Skeleton`, `ThemeToggle`
+- **CLI Commands**: `yds init`, `yds agent-init`, `yds swizzle <Component>`, `yds lint [path]`, `yds check-drift`, `yds mcp`
+
+## AI-Readable Documentation
+- [Full Specification (llms-full.txt)](https://junghyuny.github.io/yoonikon-design-system/llms-full.txt): Complete DESIGN.md, token table, component catalog, and CLI/MCP reference in one file.
+- [DESIGN.md](https://raw.githubusercontent.com/JungHyunY/yoonikon-design-system/main/DESIGN.md): Visual Single Source of Truth for AI coding agents.
+- [README.md](https://raw.githubusercontent.com/JungHyunY/yoonikon-design-system/main/README.md): Project overview and installation guide.
+- [UNSLOP_GUIDE.md](https://raw.githubusercontent.com/JungHyunY/yoonikon-design-system/main/UNSLOP_GUIDE.md): Anti-slop UI craft rules.

@@ -1,0 +1,46 @@
+# Yoonikon Design System (YDS) v2.1 — Full AI & Answer Engine Reference
+
+## Overview
+Yoonikon Design System (YDS) is a React 19, TypeScript 5, and Tailwind CSS v3 core design system built for the Yoonikon Suite (including standalone no-build HTML apps and React workspaces). It ships with an AI-native toolchain: a single-file `DESIGN.md` visual specification, `yds agent-init` rules injector, `yds swizzle` component ejector, `yds lint` mechanical Unslop linter, `yds check-drift` token/catalog sync gate, and a JSON-RPC 2.0 stdio MCP server (`yds mcp`).
+
+## Color Tokens
+- **Light Mode (Warm Ivory)**: Canvas `#F6F1EB`, Surface `#FFFFFF` / `#EBE6DF`, Border `#D9D4CC`, Text `#1F1D1B`, Muted `#6D6863`, Primary Pine Teal `#005B4B` (hover `#005042`), Accent Gold `#C58F2C` / `#FFEDCB`.
+- **Dark Mode (Deep Obsidian)**: Canvas `#100F0E`, Surface `#1F1D1B`, Border `#373431`, Text `#F6F1EB`, Muted `#BEB9B3`, Primary Pine Teal `#3DA591` (hover `#83CABD`), Accent Gold `#FFEDCB`.
+
+## Typography & Layout
+- **UI Sans**: Pretendard, -apple-system, BlinkMacSystemFont, SF Pro Display, Roboto, sans-serif.
+- **Monospace (Numbers/Currency/Logs)**: JetBrains Mono, ui-monospace, Consolas, monospace with `tabular-nums`.
+- **Grid Scale**: Strict 4/8/12/16/24px spacing scale; 1px hairline borders; flat single-level card hierarchy.
+- **Mobile-First Rules**: Modals render as bottom-sheets on `<640px` (`items-end sm:items-center`, `rounded-t-2xl sm:rounded-2xl`, `max-h-[92dvh] overflow-y-auto`); `SplitPane` auto-stacks vertically on `<768px`; `Drawer` caps at `max-w-[92vw]`.
+
+## Exported Components (16)
+1. `Button` — Primary/Secondary/Outline/Ghost/Elevated/Danger variants with loading state.
+2. `Badge` — High-contrast status badge with optional dot indicator.
+3. `Card` — 1px hairline container with optional `.yds-brackets` corner markers.
+4. `Input` — Text input with Pine Teal focus ring, label, and error state.
+5. `Select` — Keyboard-accessible dropdown selector.
+6. `Switch` — Pine Teal toggle switch.
+7. `Tooltip` — Hover/focus lightweight tooltip.
+8. `Modal` — Responsive mobile bottom-sheet & desktop centered dialog.
+9. `Drawer` — Slide-over side panel with mobile width constraint.
+10. `SplitPane` — Pointer-draggable desktop split view with mobile vertical stack.
+11. `DataTable` — Sortable, searchable, paginated table with mobile horizontal scroll.
+12. `Timeline` — Chronological status event timeline.
+13. `MetricGauge` — Segmented precision progress/load gauge.
+14. `TerminalViewer` — Monospace log stream console viewer.
+15. `Skeleton` — Restrained loading placeholder.
+16. `ThemeToggle` — Warm Ivory Light / Deep Obsidian Dark switcher.
+
+## CLI & MCP Tools
+- `npx yds init` — Initialize `yds-agent.config.json`, `DESIGN.md`, and agent rules.
+- `npx yds agent-init` — Inject `DESIGN.md`, `.cursor/rules/yds.mdc`, `.gemini/GEMINI.md`, `.claude/CLAUDE.md`.
+- `npx yds swizzle <Component>` — Eject component source into `src/components/yds/<Component>` for full local ownership.
+- `npx yds lint [path]` — Mechanically check UI code against Unslop rules (purple/pink slop colors, banned jargon, decorative emojis, arbitrary pixel spacing).
+- `npx yds check-drift` — Verify zero drift between `src/index.ts`, `tailwind.config.js`, `DESIGN.md`, and `mcp/catalog.js`.
+- `npx yds mcp` — Start JSON-RPC 2.0 stdio MCP server exposing `yds_get_components`, `yds_get_component_schema`, `yds_get_tokens`, `yds_generate_template`, `yds_validate_markup`, and `yds_get_design_md`.
+
+## Unslop Rules (Don'ts)
+- No purple/rainbow gradients, neon outer glows, or glossy blobs.
+- No decorative emojis (`✨`, `🚀`, `🔥`) in UI chrome; use 14-16px Lucide icons.
+- No unprompted `Tactical`, `HUD`, `TELEMETRY`, or `Enterprise` jargon in UI copy.
+- No arbitrary pixel padding outside the 4/8/12/16/24px scale.
